@@ -1,0 +1,9 @@
+# The build context holds only what the build needs. Everything is left out
+# by default, so that a new file, such as a secret, a Terraform state file
+# or the .git directory, never reaches the image by accident.
+*
+
+!go.mod
+!go.sum
+!cmd
+!internal

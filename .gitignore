@@ -21,6 +21,9 @@ override.tf.json
 crash.log
 crash.*.log
 
+# Go: the binary that "go build ./cmd/server" writes to the repository root
+/server
+
 # Operating system and editors
 .DS_Store
 .idea/

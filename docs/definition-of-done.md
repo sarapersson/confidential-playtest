@@ -19,8 +19,9 @@ request against this list before merging and note the result under Verification.
 
 - The threat model is checked for the change; new risks and new personal data are recorded.
 - No secrets, personal data or private details in code, logs, screenshots or the pull request.
-- New or changed dependencies, actions and images use the latest stable release, checked at the source,
-  and are pinned.
+- New or changed dependencies, actions and images use the latest stable release that is at least a week
+  old, checked at the source, and are pinned. A newer release is used at once if it fixes a vulnerability
+  that has a published security advisory.
 
 ## Documentation and delivery
 
