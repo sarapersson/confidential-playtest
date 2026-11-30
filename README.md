@@ -28,11 +28,11 @@ go test ./...
 ```
 
 Build the image with the git commit as its version. Then start it with a read-only file system, without
-Linux capabilities and without a way to gain new privileges:
+Linux capabilities and without a way to gain new privileges. The port is published on this machine only:
 
 ```sh
 docker build --build-arg VERSION=$(git rev-parse --short HEAD) -t confidential-playtest:local .
-docker run --rm -p 8080:8080 --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+docker run --rm -p 127.0.0.1:8080:8080 --read-only --cap-drop=ALL --security-opt=no-new-privileges \
   confidential-playtest:local
 ```
 
