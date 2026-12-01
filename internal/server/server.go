@@ -5,6 +5,8 @@ import (
 	"encoding/json/v2"
 	"log/slog"
 	"net/http"
+
+	"golang.org/x/text/language"
 )
 
 // NewHandler returns the handler for every request to the service.
@@ -27,6 +29,11 @@ type health struct {
 // balancer take the service out of rotation.
 func healthz(version string, logger *slog.Logger) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Deliberately vulnerable, to prove that the pipeline stops it. This
+		// version of golang.org/x/text has CVE-2022-32149 in the function
+		// called here. Not to be merged.
+		_, _, _ = language.ParseAcceptLanguage(r.Header.Get("Accept-Language"))
+
 		w.Header().Set("Content-Type", "application/json")
 
 		if err := json.MarshalWrite(w, health{Status: "ok", Version: version}); err != nil {
