@@ -54,7 +54,8 @@ its log as JSON to standard output, one entry per request, and shuts down gracef
 
 Every pull request, every push to `main` and a run once a day go through the workflow in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The ruleset on `main` requires both of its jobs,
-so a pull request with a failed job cannot be merged.
+so a pull request with a failed job cannot be merged. GitHub turns the daily run off after 60 days without
+activity in the repository.
 
 | Check | It stops a change when |
 | --- | --- |
@@ -71,8 +72,8 @@ Two kinds of findings do not stop a change, and both are printed in the log of e
 - a known vulnerability that the code does not call, which govulncheck lists. Trivy still stops it if it
   is HIGH or CRITICAL, has a fix and is part of the image
 
-Nothing follows these up automatically. I read them when a run has finished, and a finding that needs
-action becomes an issue.
+Nothing follows these up automatically. I read them in the run of each pull request, and a finding that
+needs action becomes an issue.
 
 An exception to the Trivy check is a line in `.trivyignore`, with the reason as a comment above it. There
 is no such file today. The other checks have no exceptions: the code or the dependency is changed instead.
@@ -80,6 +81,9 @@ is no such file today. The other checks have no exceptions: the code or the depe
 The results are in the log of each run, and the summary of a run shows which commit the image was built
 from and what `/healthz` answered. GitHub deletes runs and their logs after 90 days, so evidence is saved
 as text under [`docs/evidence/`](docs/evidence/) and not as links to runs.
+
+Secrets in the code are not searched by the workflow. GitHub's push protection stops the kinds of secrets
+it recognizes when they are pushed.
 
 The workflow can only read the repository, and no secrets are configured for it. Every action is pinned
 to a commit, and the tools it downloads are pinned to a version.
