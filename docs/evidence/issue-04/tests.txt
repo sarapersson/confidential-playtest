@@ -1,0 +1,47 @@
+# git rev-parse --short HEAD
+68cd327
+# exit code: 0
+
+# go version
+go version go1.27.4 linux/amd64
+# exit code: 0
+
+# gofmt -l .
+# exit code: 0
+
+# go vet ./...
+# exit code: 0
+
+# go fix -diff ./...
+# exit code: 0
+
+# go test -race -count=1 -v ./...
+=== RUN   TestServeAnswersUntilTheContextIsDone
+--- PASS: TestServeAnswersUntilTheContextIsDone (0.00s)
+=== RUN   TestServeWaitsForARequestInFlight
+--- PASS: TestServeWaitsForARequestInFlight (0.14s)
+PASS
+ok  	github.com/sarapersson/confidential-playtest/cmd/server	1.154s
+=== RUN   TestHealthzReturnsTheVersion
+--- PASS: TestHealthzReturnsTheVersion (0.00s)
+=== RUN   TestStatusCodes
+=== RUN   TestStatusCodes/healthz
+=== RUN   TestStatusCodes/unknown_path
+=== RUN   TestStatusCodes/root
+=== RUN   TestStatusCodes/path_below_healthz
+=== RUN   TestStatusCodes/wrong_method
+--- PASS: TestStatusCodes (0.00s)
+    --- PASS: TestStatusCodes/healthz (0.00s)
+    --- PASS: TestStatusCodes/unknown_path (0.00s)
+    --- PASS: TestStatusCodes/root (0.00s)
+    --- PASS: TestStatusCodes/path_below_healthz (0.00s)
+    --- PASS: TestStatusCodes/wrong_method (0.00s)
+=== RUN   TestEveryRequestIsLoggedWithoutTheQueryString
+=== RUN   TestEveryRequestIsLoggedWithoutTheQueryString/healthz
+=== RUN   TestEveryRequestIsLoggedWithoutTheQueryString/unknown_path
+--- PASS: TestEveryRequestIsLoggedWithoutTheQueryString (0.00s)
+    --- PASS: TestEveryRequestIsLoggedWithoutTheQueryString/healthz (0.00s)
+    --- PASS: TestEveryRequestIsLoggedWithoutTheQueryString/unknown_path (0.00s)
+PASS
+ok  	github.com/sarapersson/confidential-playtest/internal/server	1.013s
+# exit code: 0
