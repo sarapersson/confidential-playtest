@@ -1,0 +1,7 @@
+# golangci-lint runs its standard linters and gosec, which looks for security
+# problems in the source code.
+version: "2"
+
+linters:
+  enable:
+    - gosec

@@ -1,0 +1,132 @@
+# Tests and scans every change. The ruleset on main requires both jobs, so a
+# pull request with a failed job cannot be merged.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  # Once a day, so that a vulnerability published after the last change is
+  # found without a new pull request. The time is in UTC.
+  schedule:
+    - cron: "23 5 * * *"
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run for the previous push. Every
+# other run gets a group of its own, so it is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+# Naming the shell makes a step fail when any command in a pipe fails.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Test and scan the code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Not formatted with gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Check for outdated idioms
+        run: go fix -diff ./...
+
+      # Runs before the linter and the tests, so that a known vulnerability
+      # stops the job early. govulncheck fails only for a vulnerability in code
+      # that is called. With "-show verbose" it also lists the ones that are
+      # not called, and what it scanned.
+      - name: Scan for known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -show verbose ./...
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.15.0
+
+      - name: Test
+        run: go test -race ./...
+
+  # A separate job that does not wait for the tests, so that both scans report
+  # on the same change.
+  image:
+    name: Build and scan the image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      IMAGE: confidential-playtest:${{ github.sha }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --build-arg VERSION="$GITHUB_SHA" --tag "$IMAGE" .
+
+      # Starts the image with the same restrictions as in the README and
+      # checks that it reports the commit it is built from. The answer is
+      # written to the job summary, and the log of the service is printed
+      # whether the check passes or fails.
+      - name: Start the image and check /healthz
+        run: |
+          docker run --detach --name service --publish 127.0.0.1:8080:8080 \
+            --read-only --cap-drop=ALL --security-opt=no-new-privileges "$IMAGE"
+          trap 'docker logs service' EXIT
+
+          response=$(curl --fail --silent --show-error \
+            --retry 10 --retry-delay 1 --retry-all-errors \
+            http://127.0.0.1:8080/healthz)
+          echo "$response"
+          {
+            echo "### Image"
+            echo "- Built from commit \`$GITHUB_SHA\`"
+            echo "- \`/healthz\` answered \`$response\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$response" | jq --exit-status --arg version "$GITHUB_SHA" '.version == $version'
+
+      # Lists the findings at every level without failing, so that the ones the
+      # gate below lets through are visible in the log of every run.
+      - name: List every finding in the image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          version: v0.76.2
+
+      # The gate. Fails for a HIGH or CRITICAL vulnerability that has a fix, and
+      # for a secret in the image that Trivy rates HIGH or CRITICAL. An exception
+      # is a line in .trivyignore with the reason as a comment above it. Trivy
+      # is already installed by the step above.
+      - name: Fail on a HIGH or CRITICAL finding
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: true
