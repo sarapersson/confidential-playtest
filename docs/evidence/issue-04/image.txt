@@ -1,0 +1,81 @@
+# docker build --progress=plain --build-arg VERSION=68cd327 -t confidential-playtest:local .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.21kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#2 ...
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+#3 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#2 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 289B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#5 resolve docker.io/library/golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+#6 resolve gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 365B done
+#7 DONE 0.0s
+
+#8 [build 4/6] COPY cmd ./cmd
+#8 CACHED
+
+#9 [build 3/6] COPY go.mod ./
+#9 CACHED
+
+#10 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.version=68cd327" -o /server ./cmd/server
+#10 CACHED
+
+#11 [build 2/6] WORKDIR /src
+#11 CACHED
+
+#12 [build 5/6] COPY internal ./internal
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /server /server
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:738ecba7f0e4b8bd0572ae343a3e317b9f25fdf94e135fcabab6de2c5b87f4fc done
+#14 exporting config sha256:d9440701c93c13a6558fe71a549c48563166b7eff43cae518bed030c5b198a07 done
+#14 exporting attestation manifest sha256:367bcef61f1ed2b4c9c67215667f9ae59579d25994615ca84e18278cce3918f3 0.0s done
+#14 exporting manifest list sha256:2837ffed5efbf8fd007fdb7a2007063c30c7bc5e285c1d0ccc74ab580db03695 done
+#14 naming to docker.io/library/confidential-playtest:local done
+#14 unpacking to docker.io/library/confidential-playtest:local
+#14 unpacking to docker.io/library/confidential-playtest:local done
+#14 DONE 0.1s
+# exit code: 0
+
+# docker image inspect confidential-playtest:local --format 'user={{.Config.User}} entrypoint={{.Config.Entrypoint}} ports={{.Config.ExposedPorts}} platform={{.Os}}/{{.Architecture}} size={{.Size}}'
+user=65532:65532 entrypoint=[/server] ports=map[8080/tcp:{}] platform=linux/amd64 size=22983179
+# exit code: 0
+
+# docker run --rm --entrypoint sh confidential-playtest:local -c 'echo shell'
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "sh": executable file not found in $PATH
+
+Run 'docker run --help' for more information
+# exit code: 127
+
+# ctx=$(mktemp -d) && printf "FROM scratch\nCOPY . /\n" | docker build -q -f - --output "type=local,dest=$ctx" . && (cd "$ctx" && find . -type f | sort); rm -rf "$ctx"
+
+./cmd/server/main.go
+./cmd/server/main_test.go
+./go.mod
+./internal/server/logging.go
+./internal/server/server.go
+./internal/server/server_test.go
+# exit code: 0

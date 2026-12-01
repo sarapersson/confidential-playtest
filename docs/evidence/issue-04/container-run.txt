@@ -1,0 +1,69 @@
+# docker run -d --name evidence-04 -p 127.0.0.1:8080:8080 --read-only --cap-drop=ALL --security-opt=no-new-privileges confidential-playtest:local
+303d33f89e070e77c89f939f0056ca901e5bb4abec20e5d30e1eedbb201d7e47
+# exit code: 0
+
+# sleep 1
+# exit code: 0
+
+# curl -sS -i -w '\n' localhost:8080/healthz
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Mon, 30 Nov 2026 23:46:55 GMT
+Content-Length: 35
+
+{"status":"ok","version":"68cd327"}
+# exit code: 0
+
+# curl -sS -i 'localhost:8080/unknown?token=s3cret'
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Mon, 30 Nov 2026 23:46:55 GMT
+Content-Length: 19
+
+404 page not found
+# exit code: 0
+
+# curl -sS -i -X POST localhost:8080/healthz
+HTTP/1.1 405 Method Not Allowed
+Allow: GET, HEAD
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Mon, 30 Nov 2026 23:46:55 GMT
+Content-Length: 19
+
+Method Not Allowed
+# exit code: 0
+
+# docker port evidence-04
+8080/tcp -> 127.0.0.1:8080
+# exit code: 0
+
+# docker top evidence-04 -o uid,pid,cmd
+UID                 PID                 CMD
+65532               430353              /server
+# exit code: 0
+
+# docker inspect evidence-04 --format 'readonly={{.HostConfig.ReadonlyRootfs}} capdrop={{.HostConfig.CapDrop}} securityopt={{.HostConfig.SecurityOpt}}'
+readonly=true capdrop=[ALL] securityopt=[no-new-privileges]
+# exit code: 0
+
+# docker stop evidence-04
+evidence-04
+# exit code: 0
+
+# docker inspect evidence-04 --format 'exit={{.State.ExitCode}} oomkilled={{.State.OOMKilled}}'
+exit=0 oomkilled=false
+# exit code: 0
+
+# docker logs evidence-04
+{"time":"2026-11-30T23:46:54.645857928Z","level":"INFO","msg":"listening","addr":"[::]:8080","version":"68cd327"}
+{"time":"2026-11-30T23:46:55.663076313Z","level":"INFO","msg":"request","method":"GET","path":"/healthz","status":200}
+{"time":"2026-11-30T23:46:55.673485937Z","level":"INFO","msg":"request","method":"GET","path":"/unknown","status":404}
+{"time":"2026-11-30T23:46:55.683724302Z","level":"INFO","msg":"request","method":"POST","path":"/healthz","status":405}
+{"time":"2026-11-30T23:46:55.790146658Z","level":"INFO","msg":"shutting down","cause":"terminated signal received"}
+# exit code: 0
+
+# docker rm evidence-04
+evidence-04
+# exit code: 0
