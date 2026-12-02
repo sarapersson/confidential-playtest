@@ -1,0 +1,6 @@
+# AWS-0132: the bucket for the Terraform state is encrypted with keys that S3
+# manages, not with a key that the account owns. A key of its own would add
+# control over rotation, access policies and auditing. It is left out for now:
+# access to the bucket is controlled by IAM, and the state holds no passwords
+# or keys.
+AWS-0132

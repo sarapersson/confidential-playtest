@@ -14,8 +14,9 @@ CI/CD with security gates, cloud deployment, logging and monitoring, and inciden
 
 Under construction. The repository is built step by step, and this README grows with it.
 
-So far it holds a small Go service with a health check, packaged in a container image, and a pipeline
-that tests and scans every change. Nothing is deployed yet.
+So far it holds a small Go service with a health check, packaged in a container image, a pipeline that
+tests and scans every change, and the Terraform code and the job that deploy the service to AWS. The
+deployment is not described here yet.
 
 ## Run and verify locally
 
@@ -53,9 +54,10 @@ its log as JSON to standard output, one entry per request, and shuts down gracef
 ## Pipeline
 
 Every pull request, every push to `main` and a run once a day go through the workflow in
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml). The ruleset on `main` requires both of its jobs,
-so a pull request with a failed job cannot be merged. GitHub turns the daily run off after 60 days without
-activity in the repository.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml), which can also be started by hand. The ruleset on
+`main` requires the three jobs that test and scan, so a pull request with a failed job cannot be merged. A
+fourth job deploys a push to `main` when the three have passed and deploy is switched on. GitHub turns the
+daily run off after 60 days without activity in the repository.
 
 | Check | It stops a change when |
 | --- | --- |
@@ -64,19 +66,27 @@ activity in the repository.
 | golangci-lint | one of its linters reports a problem; gosec is one of them and looks for security problems in the code |
 | `go test -race` | a test fails, or the race detector finds a data race |
 | Starting the image | the container does not start, or `/healthz` does not answer with the commit the image is built from |
-| Trivy | the image has a HIGH or CRITICAL vulnerability that has a fix, or a secret that Trivy rates HIGH or CRITICAL |
+| Trivy on the image | the image has a HIGH or CRITICAL vulnerability that has a fix, or a secret that Trivy rates HIGH or CRITICAL |
+| `terraform fmt`, `terraform validate` | a Terraform file is not formatted, or the configuration is not valid |
+| Trivy on the Terraform code | a setting has a HIGH or CRITICAL finding, for example a registry where a tag can be moved to another image |
 
-Two kinds of findings do not stop a change, and both are printed in the log of every run:
+Three kinds of findings do not stop a change, and all are printed in the log of every run:
 
 - a finding in the image below HIGH, or a vulnerability without a fix, which a separate Trivy step lists
 - a known vulnerability that the code does not call, which govulncheck lists. Trivy still stops it if it
   is HIGH or CRITICAL, has a fix and is part of the image
+- a finding in the Terraform code below HIGH, which a separate Trivy step lists
 
 Nothing follows these up automatically. I read them in the run of each pull request, and a finding that
 needs action becomes an issue.
 
-An exception to the Trivy check is a line in `.trivyignore`, with the reason as a comment above it. There
-is no such file today. The other checks have no exceptions: the code or the dependency is changed instead.
+The Trivy scan of the Terraform code does not review how much an IAM role is allowed to do: a role with
+every permission passes it. I review the permissions by hand when they change, and test them with the AWS
+policy simulator.
+
+An exception to a Trivy check is a line in `.trivyignore`, with the reason as a comment above it. The file
+has one exception today, for a finding in the Terraform code. The other checks have no exceptions: the code
+or the dependency is changed instead.
 
 The results are in the log of each run, and the summary of a run shows which commit the image was built
 from and what `/healthz` answered. GitHub deletes runs and their logs after 90 days, so evidence is saved
@@ -85,8 +95,10 @@ as text under [`docs/evidence/`](docs/evidence/) and not as links to runs.
 Secrets in the code are not searched by the workflow. GitHub's push protection stops the kinds of secrets
 it recognizes when they are pushed.
 
-The workflow can only read the repository, and no secrets are configured for it. Every action is pinned
-to a commit, and the tools it downloads are pinned to a version.
+The three jobs that test and scan can only read the repository and have no secrets. The deploy job has no
+access to the repository. It runs in the `production` environment, which accepts only the `main` branch,
+and logs in to AWS with a token that GitHub issues to the job, so no AWS key is stored. Every action is
+pinned to a commit, and the tools the workflow downloads are pinned to a version.
 
 ## Use of AI
 
