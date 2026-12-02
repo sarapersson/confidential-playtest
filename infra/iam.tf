@@ -145,14 +145,15 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["${local.ecs_arn_prefix}:task-definition/*"]
   }
 
-  # The README of the action does not list these two. The AWS reference for
-  # ECS lists them for the calls that create and update an Express service.
-  # ECS chooses the name of the gateway, so it is not known here.
+  # The README of the action does not mention gateways. The AWS reference for
+  # ECS lists these actions for the calls that create and update an Express
+  # service. ECS chooses the name of the gateway, so it is not known here.
   statement {
     sid = "CreateTheGateway"
     actions = [
       "ecs:AssociateGatewayWithCluster",
       "ecs:CreateGateway",
+      "ecs:TagResource",
     ]
     resources = ["${local.ecs_arn_prefix}:gateway/*"]
   }

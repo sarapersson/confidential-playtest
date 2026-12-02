@@ -181,8 +181,9 @@ jobs:
             terraform -chdir="$dir" validate
           done
 
-      # Lists the findings at every level without failing, so that the ones the
-      # gate below lets through are visible in the log of every run.
+      # Lists the findings at every level without failing, so that the ones below
+      # HIGH are visible in the log of every run. A finding that is excepted in
+      # .trivyignore is not listed.
       - name: List every finding in the Terraform code
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
