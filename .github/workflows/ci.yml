@@ -1,5 +1,6 @@
-# Tests and scans every change. The ruleset on main requires both jobs, so a
-# pull request with a failed job cannot be merged.
+# Tests and scans every change, and deploys a push to main. The ruleset on
+# main requires the three jobs that test and scan, so a pull request with a
+# failed job cannot be merged.
 name: CI
 
 on:
@@ -11,12 +12,16 @@ on:
   # found without a new pull request. The time is in UTC.
   schedule:
     - cron: "23 5 * * *"
+  # By hand, for example when the daily run did not start. A run that is
+  # started by hand tests and scans, and does not deploy.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 # A new push to a pull request cancels the run for the previous push. Every
-# other run gets a group of its own, so it is never cancelled.
+# other run gets a group of its own, so a newer run never cancels it. The
+# deploy job has a group of its own further down.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -130,3 +135,198 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
           skip-setup-trivy: true
+
+      # Hands the scanned image to the deploy job. The steps run only after the
+      # gate above has passed, and only for a push to main.
+      - name: Save the image for the deploy job
+        if: github.event_name == 'push'
+        run: docker save "$IMAGE" --output "$RUNNER_TEMP/image.tar"
+
+      - name: Upload the image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image
+          path: ${{ runner.temp }}/image.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  # Checks the Terraform code under infra/. It needs no access to AWS: nothing
+  # is planned or applied here, and Terraform is only ever applied from a
+  # developer's machine.
+  terraform:
+    name: Check the Terraform code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2
+
+      - name: Check formatting
+        run: terraform fmt -check -diff -recursive infra
+
+      # Validation needs the provider but not the state, so the backend is
+      # left out.
+      - name: Validate
+        run: |
+          for dir in infra infra/bootstrap; do
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done
+
+      # Lists the findings at every level without failing, so that the ones the
+      # gate below lets through are visible in the log of every run.
+      - name: List every finding in the Terraform code
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infra
+          version: v0.76.2
+
+      # The gate. Fails for a HIGH or CRITICAL finding. Exceptions are in the
+      # same .trivyignore as for the image.
+      - name: Fail on a HIGH or CRITICAL finding in the Terraform code
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infra
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          skip-setup-trivy: true
+
+  # Deploys the image that the image job built and scanned in this run. It runs
+  # for a push to main when the repository variable DEPLOY_ENABLED is "true",
+  # and it is the only job that can log in to AWS. The "production" environment
+  # accepts only the main branch, and the role in AWS trusts only that
+  # environment.
+  deploy:
+    name: Deploy to AWS
+    needs: [test, image, terraform]
+    if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: production
+      url: ${{ steps.check.outputs.url }}
+    # One deploy at a time. A newer push waits for the one that is running, and
+    # takes the place of an older one that is still waiting.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      id-token: write # to ask GitHub for the token that is exchanged for AWS credentials
+    env:
+      AWS_REGION: eu-north-1
+      IMAGE: confidential-playtest:${{ github.sha }}
+      SERVICE: confidential-playtest
+    steps:
+      # Without this step a missing secret shows up as an unclear error in the
+      # login step.
+      - name: Check that the role is configured
+        env:
+          ROLE: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [ -z "$ROLE" ]; then
+            echo "The secret AWS_DEPLOY_ROLE_ARN is not set in the production environment."
+            exit 1
+          fi
+
+      - name: Download the image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: image
+          path: ${{ runner.temp }}
+
+      - name: Load the image
+        run: docker load --input "$RUNNER_TEMP/image.tar"
+
+      # Exchanges the token that GitHub issues to this job for credentials that
+      # are valid for one hour. No AWS key is stored in GitHub. The account ID
+      # is masked in the log.
+      - name: Log in to AWS
+        id: aws
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+
+      # A tag in the repository cannot be overwritten, so a run that is started
+      # again for the same commit keeps the image that is already there.
+      - name: Push the image
+        id: push
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          remote="$REGISTRY/$SERVICE:$GITHUB_SHA"
+          if docker manifest inspect "$remote" > /dev/null 2>&1; then
+            echo "The tag $GITHUB_SHA is already in the repository. Nothing is pushed."
+          else
+            docker tag "$IMAGE" "$remote"
+            docker push "$remote"
+          fi
+          echo "image=$remote" >> "$GITHUB_OUTPUT"
+
+      # Creates the service on the first run and updates it after that. The
+      # two roles, the repository and the log group are created by Terraform.
+      - name: Deploy the service
+        id: deploy
+        uses: aws-actions/amazon-ecs-deploy-express-service@7c48a2de16441d528a3c89829831968dc1455010 # v1.2.2
+        with:
+          service-name: ${{ env.SERVICE }}
+          image: ${{ steps.push.outputs.image }}
+          execution-role-arn: arn:aws:iam::${{ steps.aws.outputs.aws-account-id }}:role/${{ env.SERVICE }}-execution
+          infrastructure-role-arn: arn:aws:iam::${{ steps.aws.outputs.aws-account-id }}:role/${{ env.SERVICE }}-infrastructure
+          container-port: 8080
+          health-check-path: /healthz
+          log-group: /ecs/${{ env.SERVICE }}
+          cpu: 256
+          memory: 512
+          min-task-count: 1
+          max-task-count: 1
+
+      # The action above does not fail when a deployment is rolled back, so
+      # this check decides. It fails if the action gave no address. Otherwise
+      # it asks the service over HTTPS until it answers with this commit, at
+      # most 40 times with 15 seconds in between. The link on the environment
+      # goes to /healthz, because the service answers 404 on every other path.
+      - name: Check /healthz on the deployed service
+        id: check
+        env:
+          ENDPOINT: ${{ steps.deploy.outputs.endpoint }}
+        run: |
+          if [ -z "$ENDPOINT" ]; then
+            echo "The deploy step gave no address for the service."
+            exit 1
+          fi
+          url="https://${ENDPOINT#https://}"
+          echo "url=$url/healthz" >> "$GITHUB_OUTPUT"
+
+          for attempt in $(seq 1 40); do
+            response=$(curl --fail --silent --show-error --max-time 10 "$url/healthz" || true)
+            if echo "$response" | jq --exit-status --arg version "$GITHUB_SHA" '.version == $version' > /dev/null 2>&1; then
+              echo "$response"
+              {
+                echo "### Deploy"
+                echo "- Service: $url"
+                echo "- \`/healthz\` answered \`$response\`"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Attempt $attempt: no answer with this commit yet. Last answer: $response"
+            sleep 15
+          done
+
+          echo "The service did not answer with commit $GITHUB_SHA."
+          exit 1
