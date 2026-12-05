@@ -1,0 +1,61 @@
+# Run in a clone where infra/ is identical to commit e1752d8 (git diff e1752d8 -- infra is empty).
+# XXXXXXXXXXXX stands for the account ID.
+
+# git -C . diff --stat e1752d8 -- infra | wc -l
+0
+
+# terraform -chdir=infra/bootstrap state list   (local state)
+data.aws_iam_policy_document.state
+aws_s3_bucket.state
+aws_s3_bucket_policy.state
+aws_s3_bucket_public_access_block.state
+aws_s3_bucket_server_side_encryption_configuration.state
+aws_s3_bucket_versioning.state
+
+# terraform -chdir=infra state list   (state in the bucket)
+data.aws_caller_identity.current
+data.aws_iam_policy_document.deploy
+data.aws_iam_policy_document.deploy_trust
+data.aws_iam_policy_document.execution_trust
+data.aws_iam_policy_document.infrastructure_trust
+data.aws_region.current
+aws_cloudwatch_log_group.service
+aws_ecr_repository.service
+aws_iam_openid_connect_provider.github
+aws_iam_role.deploy
+aws_iam_role.execution
+aws_iam_role.infrastructure
+aws_iam_role_policy.deploy
+aws_iam_role_policy_attachment.execution
+aws_iam_role_policy_attachment.infrastructure
+aws_iam_service_linked_role.ecs
+
+# terraform -chdir=infra plan -detailed-exitcode -lock=false -input=false -no-color
+data.aws_region.current: Reading...
+data.aws_iam_policy_document.infrastructure_trust: Reading...
+data.aws_iam_policy_document.execution_trust: Reading...
+data.aws_caller_identity.current: Reading...
+aws_iam_service_linked_role.ecs: Refreshing state... [id=arn:aws:iam::XXXXXXXXXXXX:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS]
+aws_iam_openid_connect_provider.github: Refreshing state... [id=arn:aws:iam::XXXXXXXXXXXX:oidc-provider/token.actions.githubusercontent.com]
+aws_cloudwatch_log_group.service: Refreshing state... [id=/ecs/confidential-playtest]
+aws_ecr_repository.service: Refreshing state... [id=confidential-playtest]
+data.aws_region.current: Read complete after 0s [id=eu-north-1]
+data.aws_iam_policy_document.infrastructure_trust: Read complete after 0s [id=258469924]
+data.aws_iam_policy_document.execution_trust: Read complete after 0s [id=1077804475]
+aws_iam_role.infrastructure: Refreshing state... [id=confidential-playtest-infrastructure]
+aws_iam_role.execution: Refreshing state... [id=confidential-playtest-execution]
+data.aws_caller_identity.current: Read complete after 0s [id=XXXXXXXXXXXX]
+data.aws_iam_policy_document.deploy_trust: Reading...
+data.aws_iam_policy_document.deploy_trust: Read complete after 0s [id=3313583065]
+aws_iam_role.deploy: Refreshing state... [id=confidential-playtest-deploy]
+aws_iam_role_policy_attachment.execution: Refreshing state... [id=confidential-playtest-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_iam_role_policy_attachment.infrastructure: Refreshing state... [id=confidential-playtest-infrastructure/arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRoleforExpressGatewayServices]
+data.aws_iam_policy_document.deploy: Reading...
+data.aws_iam_policy_document.deploy: Read complete after 0s [id=2912110451]
+aws_iam_role_policy.deploy: Refreshing state... [id=confidential-playtest-deploy:deploy]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+# exit code 0 (0 means no changes, 2 means changes)

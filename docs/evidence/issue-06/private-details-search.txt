@@ -1,0 +1,49 @@
+# Searches for private details. The account ID and the name of the state bucket were read from the
+# local Terraform state into shell variables, so they are not shown. Only counts are printed,
+# except for email addresses, where every distinct match is listed.
+
+# The repository at commit e1752d8
+files in the commit:                               41
+files with the account ID:                         0
+files with the name of the state bucket:           0
+files with an AWS access key ID (AKIA…, ASIA…):    0
+lines with the account ID in the whole history:    0
+lines with the bucket name in the whole history:   0
+email addresses in the files:
+      1 30837182+sarapersson@users.noreply.github.com
+email addresses of authors and committers in the history:
+      7 30837182+sarapersson@users.noreply.github.com
+      5 noreply@github.com
+
+# The public logs, from: gh run view <run> [--attempt <n>] --log
+run 46856009361 attempt 1 (push to main, deploy skipped)
+  lines:                                           1885
+  lines with the account ID:                       0
+  lines with the name of the state bucket:         0
+  lines with an AWS access key ID (AKIA…, ASIA…):  0
+  email addresses:                                 0
+  lines with the unique ID of a role (AROA…):      0
+run 46856009361 attempt 2 (push to main, deployed)
+  lines:                                           2156
+  lines with the account ID:                       0
+  lines with the name of the state bucket:         0
+  lines with an AWS access key ID (AKIA…, ASIA…):  0
+  email addresses:                                 0
+  lines with the unique ID of a role (AROA…):      1
+run 46848638073 (pull request #15)
+  lines:                                           1885
+  lines with the account ID:                       0
+  lines with the name of the state bucket:         0
+  lines with an AWS access key ID (AKIA…, ASIA…):  0
+  email addresses:                                 0
+  lines with the unique ID of a role (AROA…):      0
+run 46855220792 (pull request #15)
+  lines:                                           1877
+  lines with the account ID:                       0
+  lines with the name of the state bucket:         0
+  lines with an AWS access key ID (AKIA…, ASIA…):  0
+  email addresses:                                 0
+  lines with the unique ID of a role (AROA…):      0
+
+# The line with the unique ID of the role, with the ID replaced
+Log in to AWS	2026-12-02T10:05:02.7110750Z Authenticated as assumedRoleId <role-id>:GitHubActions

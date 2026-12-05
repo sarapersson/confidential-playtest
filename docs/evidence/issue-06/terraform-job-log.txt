@@ -1,0 +1,150 @@
+# Run 46856009361, attempt 2, job "Check the Terraform code". From: gh run view 46856009361 --attempt 2 --log
+# Step "Check formatting", complete
+Check formatting	2026-12-02T10:04:06.0090727Z ##[group]Run terraform fmt -check -diff -recursive infra
+Check formatting	2026-12-02T10:04:06.0091267Z terraform fmt -check -diff -recursive infra
+Check formatting	2026-12-02T10:04:06.6811144Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check formatting	2026-12-02T10:04:06.6811523Z env:
+Check formatting	2026-12-02T10:04:06.6811954Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/ef0e5ee5-bd4c-4ba8-ade0-c5cf3b12af05
+Check formatting	2026-12-02T10:04:06.6812343Z ##[endgroup]
+
+# Step "Validate": the commands, and the lines with the provider version and the result
+Validate	2026-12-02T10:04:08.9253931Z ##[group]Run for dir in infra infra/bootstrap; do
+Validate	2026-12-02T10:04:08.9254953Z   terraform -chdir="$dir" init -backend=false -input=false
+Validate	2026-12-02T10:04:08.9255712Z   terraform -chdir="$dir" validate
+Validate	2026-12-02T10:04:09.0119986Z - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+Validate	2026-12-02T10:04:17.2259342Z Success! The configuration is valid.
+Validate	2026-12-02T10:04:17.3134354Z - Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+Validate	2026-12-02T10:04:25.4867642Z Success! The configuration is valid.
+
+# Step "List every finding in the Terraform code": from the Trivy command to the end of the report
+List every finding in the Terraform code	2026-12-02T10:04:35.2749889Z Running Trivy with options: trivy config infra
+List every finding in the Terraform code	2026-12-02T10:04:35.3214990Z 2026-12-02T10:04:35Z	INFO	[misconfig] Misconfiguration scanning is enabled
+List every finding in the Terraform code	2026-12-02T10:04:35.3215809Z 2026-12-02T10:04:35Z	INFO	[checks-client] Need to update the checks bundle
+List every finding in the Terraform code	2026-12-02T10:04:35.3216242Z 2026-12-02T10:04:35Z	INFO	[checks-client] Downloading the checks bundle...
+List every finding in the Terraform code	2026-12-02T10:04:37.1600049Z 234.57 KiB / 234.57 KiB [------------------------------------------------------] 100.00% ? p/s 100ms2026-12-02T10:04:37Z	INFO	[terraform scanner] Scanning root module	file_path="."
+List every finding in the Terraform code	2026-12-02T10:04:37.1619956Z 2026-12-02T10:04:37Z	INFO	[terraform scanner] Scanning root module	file_path="bootstrap"
+List every finding in the Terraform code	2026-12-02T10:04:37.1828548Z 2026-12-02T10:04:37Z	INFO	Detected config files	num=4
+List every finding in the Terraform code	2026-12-02T10:04:37.1830496Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1830920Z 📣 Notices:
+List every finding in the Terraform code	2026-12-02T10:04:37.1831615Z   - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+List every finding in the Terraform code	2026-12-02T10:04:37.1831889Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1832128Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+List every finding in the Terraform code	2026-12-02T10:04:37.1832452Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1832460Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1832738Z Report Summary
+List every finding in the Terraform code	2026-12-02T10:04:37.1833013Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1833609Z ┌───────────────────┬───────────┬───────────────────┐
+List every finding in the Terraform code	2026-12-02T10:04:37.1834013Z │      Target       │   Type    │ Misconfigurations │
+List every finding in the Terraform code	2026-12-02T10:04:37.1834316Z ├───────────────────┼───────────┼───────────────────┤
+List every finding in the Terraform code	2026-12-02T10:04:37.1834658Z │ .                 │ terraform │         0         │
+List every finding in the Terraform code	2026-12-02T10:04:37.1834942Z ├───────────────────┼───────────┼───────────────────┤
+List every finding in the Terraform code	2026-12-02T10:04:37.1835415Z │ bootstrap         │ terraform │         0         │
+List every finding in the Terraform code	2026-12-02T10:04:37.1835717Z ├───────────────────┼───────────┼───────────────────┤
+List every finding in the Terraform code	2026-12-02T10:04:37.1835989Z │ bootstrap/main.tf │ terraform │         1         │
+List every finding in the Terraform code	2026-12-02T10:04:37.1836319Z ├───────────────────┼───────────┼───────────────────┤
+List every finding in the Terraform code	2026-12-02T10:04:37.1836582Z │ main.tf           │ terraform │         2         │
+List every finding in the Terraform code	2026-12-02T10:04:37.1836873Z └───────────────────┴───────────┴───────────────────┘
+List every finding in the Terraform code	2026-12-02T10:04:37.1837084Z Legend:
+List every finding in the Terraform code	2026-12-02T10:04:37.1837240Z - '-': Not scanned
+List every finding in the Terraform code	2026-12-02T10:04:37.1837440Z - '0': Clean (no security findings detected)
+List every finding in the Terraform code	2026-12-02T10:04:37.1837586Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1837591Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1837679Z bootstrap/main.tf (terraform)
+List every finding in the Terraform code	2026-12-02T10:04:37.1837873Z =============================
+List every finding in the Terraform code	2026-12-02T10:04:37.1838072Z Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+List every finding in the Terraform code	2026-12-02T10:04:37.1838327Z Failures: 1 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+List every finding in the Terraform code	2026-12-02T10:04:37.1838515Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1838638Z AWS-0089 (LOW): Bucket has logging disabled
+List every finding in the Terraform code	2026-12-02T10:04:37.1838896Z ════════════════════════════════════════
+List every finding in the Terraform code	2026-12-02T10:04:37.1839115Z Ensures S3 bucket logging is enabled for S3 buckets
+List every finding in the Terraform code	2026-12-02T10:04:37.1839287Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1839416Z See https://avd.aquasec.com/misconfig/aws-0089
+List every finding in the Terraform code	2026-12-02T10:04:37.1839690Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1840095Z  bootstrap/main.tf:2-4
+List every finding in the Terraform code	2026-12-02T10:04:37.1840318Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1840555Z    2 ┌ resource "aws_s3_bucket" "state" {
+List every finding in the Terraform code	2026-12-02T10:04:37.1840863Z    3 │   bucket_prefix = "confidential-playtest-tfstate-"
+List every finding in the Terraform code	2026-12-02T10:04:37.1841118Z    4 └ }
+List every finding in the Terraform code	2026-12-02T10:04:37.1841307Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1841460Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1841463Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1841465Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1841540Z main.tf (terraform)
+List every finding in the Terraform code	2026-12-02T10:04:37.1841700Z ===================
+List every finding in the Terraform code	2026-12-02T10:04:37.1841879Z Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+List every finding in the Terraform code	2026-12-02T10:04:37.1842130Z Failures: 2 (UNKNOWN: 0, LOW: 2, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+List every finding in the Terraform code	2026-12-02T10:04:37.1842318Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1842410Z AWS-0017 (LOW): Log group is not encrypted.
+List every finding in the Terraform code	2026-12-02T10:04:37.1842665Z ════════════════════════════════════════
+List every finding in the Terraform code	2026-12-02T10:04:37.1843145Z CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+List every finding in the Terraform code	2026-12-02T10:04:37.1843555Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1843557Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1843660Z See https://avd.aquasec.com/misconfig/aws-0017
+List every finding in the Terraform code	2026-12-02T10:04:37.1843926Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1844124Z  main.tf:21-24
+List every finding in the Terraform code	2026-12-02T10:04:37.1844323Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1844584Z   21 ┌ resource "aws_cloudwatch_log_group" "service" {
+List every finding in the Terraform code	2026-12-02T10:04:37.1844884Z   22 │   name              = "/ecs/${local.service_name}"
+List every finding in the Terraform code	2026-12-02T10:04:37.1845302Z   23 │   retention_in_days = 30
+List every finding in the Terraform code	2026-12-02T10:04:37.1845528Z   24 └ }
+List every finding in the Terraform code	2026-12-02T10:04:37.1845721Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1845852Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1845855Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1845958Z AWS-0033 (LOW): Repository is not encrypted using KMS.
+List every finding in the Terraform code	2026-12-02T10:04:37.1846429Z ════════════════════════════════════════
+List every finding in the Terraform code	2026-12-02T10:04:37.1847026Z Images in the ECR repository are encrypted by default using AWS managed encryption keys. To increase control of the encryption and control the management of factors like key rotation, use a Customer Managed Key.
+List every finding in the Terraform code	2026-12-02T10:04:37.1847569Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1847571Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1847676Z See https://avd.aquasec.com/misconfig/aws-0033
+List every finding in the Terraform code	2026-12-02T10:04:37.1847948Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1848149Z  main.tf:9-17
+List every finding in the Terraform code	2026-12-02T10:04:37.1848348Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1848603Z    9 ┌ resource "aws_ecr_repository" "service" {
+List every finding in the Terraform code	2026-12-02T10:04:37.1848883Z   10 │   name                 = local.service_name
+List every finding in the Terraform code	2026-12-02T10:04:37.1849141Z   11 │   image_tag_mutability = "IMMUTABLE"
+List every finding in the Terraform code	2026-12-02T10:04:37.1849380Z   12 │   force_delete         = true
+List every finding in the Terraform code	2026-12-02T10:04:37.1849593Z   13 │ 
+List every finding in the Terraform code	2026-12-02T10:04:37.1849780Z   14 │   image_scanning_configuration {
+List every finding in the Terraform code	2026-12-02T10:04:37.1850027Z   15 │     scan_on_push = true
+List every finding in the Terraform code	2026-12-02T10:04:37.1850225Z   16 │   }
+List every finding in the Terraform code	2026-12-02T10:04:37.1850450Z   17 └ }
+List every finding in the Terraform code	2026-12-02T10:04:37.1850650Z ────────────────────────────────────────
+List every finding in the Terraform code	2026-12-02T10:04:37.1850776Z 
+List every finding in the Terraform code	2026-12-02T10:04:37.1850779Z 
+
+# Step "Fail on a HIGH or CRITICAL finding in the Terraform code": the inputs, and from the Trivy command to the end of the report
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246049Z   scan-type: config
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246304Z   scan-ref: infra
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246481Z   severity: HIGH,CRITICAL
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246660Z   exit-code: 1
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246835Z   skip-setup-trivy: true
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:41.4361535Z Running Trivy with options: trivy config infra
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:41.4850712Z 2026-12-02T10:04:41Z	INFO	[misconfig] Misconfiguration scanning is enabled
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:41.4851830Z 2026-12-02T10:04:41Z	INFO	[checks-client] Using existing checks from cache	path="/home/runner/work/confidential-playtest/confidential-playtest/.cache/trivy/policy/content"
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0472243Z 2026-12-02T10:04:42Z	INFO	[terraform scanner] Scanning root module	file_path="."
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0492919Z 2026-12-02T10:04:42Z	INFO	[terraform scanner] Scanning root module	file_path="bootstrap"
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0852737Z 2026-12-02T10:04:42Z	INFO	Detected config files	num=4
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0854300Z 
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0854314Z 
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0855393Z 📣 Notices:
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0856187Z   - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0856428Z 
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0856632Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0856909Z 
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0857637Z Report Summary
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0857905Z 
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0858266Z ┌───────────────────┬───────────┬───────────────────┐
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0858653Z │      Target       │   Type    │ Misconfigurations │
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0858974Z ├───────────────────┼───────────┼───────────────────┤
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0859309Z │ .                 │ terraform │         0         │
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0859593Z ├───────────────────┼───────────┼───────────────────┤
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0859880Z │ bootstrap         │ terraform │         0         │
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0860166Z ├───────────────────┼───────────┼───────────────────┤
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0860444Z │ bootstrap/main.tf │ terraform │         0         │
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0860770Z ├───────────────────┼───────────┼───────────────────┤
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0861062Z │ main.tf           │ terraform │         0         │
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0861347Z └───────────────────┴───────────┴───────────────────┘
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0861564Z Legend:
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0861721Z - '-': Not scanned
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0861923Z - '0': Clean (no security findings detected)
+Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:42.0862080Z 
