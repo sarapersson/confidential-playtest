@@ -1,0 +1,242 @@
+# Run 46856009361, attempt 2, job "Deploy to AWS". From: gh run view 46856009361 --attempt 2 --log
+# Every step after "Set up job", complete.
+Check that the role is configured	2026-12-02T10:04:55.6962587Z ##[group]Run if [ -z "$ROLE" ]; then
+Check that the role is configured	2026-12-02T10:04:55.6962940Z if [ -z "$ROLE" ]; then
+Check that the role is configured	2026-12-02T10:04:55.6963256Z   echo "The secret AWS_DEPLOY_ROLE_ARN is not set in the production environment."
+Check that the role is configured	2026-12-02T10:04:55.6963557Z   exit 1
+Check that the role is configured	2026-12-02T10:04:55.6963707Z fi
+Check that the role is configured	2026-12-02T10:04:55.9920378Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check that the role is configured	2026-12-02T10:04:55.9920948Z env:
+Check that the role is configured	2026-12-02T10:04:55.9921116Z   AWS_REGION: eu-north-1
+Check that the role is configured	2026-12-02T10:04:55.9921384Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Check that the role is configured	2026-12-02T10:04:55.9921674Z   SERVICE: confidential-playtest
+Check that the role is configured	2026-12-02T10:04:55.9922324Z   ROLE: ***
+Check that the role is configured	2026-12-02T10:04:55.9922505Z ##[endgroup]
+Download the image	2026-12-02T10:04:56.0123530Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+Download the image	2026-12-02T10:04:56.0124002Z with:
+Download the image	2026-12-02T10:04:56.0124300Z   name: image
+Download the image	2026-12-02T10:04:56.0124526Z   path: /home/runner/work/_temp
+Download the image	2026-12-02T10:04:56.0124787Z   merge-multiple: false
+Download the image	2026-12-02T10:04:56.0125071Z   repository: sarapersson/confidential-playtest
+Download the image	2026-12-02T10:04:56.0125367Z   run-id: 46856009361
+Download the image	2026-12-02T10:04:56.0125642Z   skip-decompress: false
+Download the image	2026-12-02T10:04:56.0125875Z   digest-mismatch: error
+Download the image	2026-12-02T10:04:56.0126082Z env:
+Download the image	2026-12-02T10:04:56.0126308Z   AWS_REGION: eu-north-1
+Download the image	2026-12-02T10:04:56.0126611Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Download the image	2026-12-02T10:04:56.0126956Z   SERVICE: confidential-playtest
+Download the image	2026-12-02T10:04:56.0127479Z ##[endgroup]
+Download the image	2026-12-02T10:04:58.6440124Z Downloading single artifact
+Download the image	2026-12-02T10:04:58.9464697Z Preparing to download the following artifacts:
+Download the image	2026-12-02T10:04:58.9465778Z - image (ID: 15592101571, Size: 6527033, Expected Digest: sha256:84628d2d0471eb65c0e446c7a6b889c52a13d04a9abab2a65d4745aea5777420)
+Download the image	2026-12-02T10:04:59.5217871Z Redirecting to blob download url: https://productionresultssa3.blob.core.windows.net/actions-results/f5c29ca0-3cc9-801d-9b91-fb44a0fee421/workflow-job-run-7a247785-8186-506e-93c8-08c4e1f2d194/artifacts/6105d6cc76af400325e94d588ce511be5bfdbb73b437dc51eca43917d7a43e3d.zip
+Download the image	2026-12-02T10:04:59.5219191Z Starting download of artifact to: /home/runner/work/_temp
+Download the image	2026-12-02T10:04:59.9124409Z (node:2073) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+Download the image	2026-12-02T10:04:59.9125338Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Download the image	2026-12-02T10:05:01.3759398Z SHA256 digest of downloaded artifact is 84628d2d0471eb65c0e446c7a6b889c52a13d04a9abab2a65d4745aea5777420
+Download the image	2026-12-02T10:05:01.3760263Z Artifact download completed successfully.
+Download the image	2026-12-02T10:05:01.3760808Z Total of 1 artifact(s) downloaded
+Download the image	2026-12-02T10:05:01.3765694Z Download artifact has finished successfully
+Load the image	2026-12-02T10:05:01.3853232Z ##[group]Run docker load --input "$RUNNER_TEMP/image.tar"
+Load the image	2026-12-02T10:05:01.3853683Z docker load --input "$RUNNER_TEMP/image.tar"
+Load the image	2026-12-02T10:05:01.3882158Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Load the image	2026-12-02T10:05:01.3882506Z env:
+Load the image	2026-12-02T10:05:01.3882846Z   AWS_REGION: eu-north-1
+Load the image	2026-12-02T10:05:01.3883185Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Load the image	2026-12-02T10:05:01.3883545Z   SERVICE: confidential-playtest
+Load the image	2026-12-02T10:05:01.3883834Z ##[endgroup]
+Load the image	2026-12-02T10:05:01.7984663Z Loaded image: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Log in to AWS	2026-12-02T10:05:01.8109405Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+Log in to AWS	2026-12-02T10:05:01.8109888Z with:
+Log in to AWS	2026-12-02T10:05:01.8110331Z   role-to-assume: ***
+Log in to AWS	2026-12-02T10:05:01.8110615Z   aws-region: eu-north-1
+Log in to AWS	2026-12-02T10:05:01.8110856Z   mask-aws-account-id: true
+Log in to AWS	2026-12-02T10:05:01.8111178Z   audience: sts.amazonaws.com
+Log in to AWS	2026-12-02T10:05:01.8111463Z env:
+Log in to AWS	2026-12-02T10:05:01.8111720Z   AWS_REGION: eu-north-1
+Log in to AWS	2026-12-02T10:05:01.8112028Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Log in to AWS	2026-12-02T10:05:01.8112434Z   SERVICE: confidential-playtest
+Log in to AWS	2026-12-02T10:05:01.8112719Z ##[endgroup]
+Log in to AWS	2026-12-02T10:05:02.2112526Z Assuming role with OIDC
+Log in to AWS	2026-12-02T10:05:02.7110750Z Authenticated as assumedRoleId <role-id>:GitHubActions
+Log in to ECR	2026-12-02T10:05:03.3306453Z ##[group]Run aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783
+Log in to ECR	2026-12-02T10:05:03.3306871Z with:
+Log in to ECR	2026-12-02T10:05:03.3307125Z   mask-password: true
+Log in to ECR	2026-12-02T10:05:03.3307605Z   registry-type: private
+Log in to ECR	2026-12-02T10:05:03.3307907Z   ecr-private-token-type: regional-token
+Log in to ECR	2026-12-02T10:05:03.3308248Z   skip-logout: false
+Log in to ECR	2026-12-02T10:05:03.3308491Z env:
+Log in to ECR	2026-12-02T10:05:03.3308731Z   AWS_REGION: eu-north-1
+Log in to ECR	2026-12-02T10:05:03.3309091Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Log in to ECR	2026-12-02T10:05:03.3309480Z   SERVICE: confidential-playtest
+Log in to ECR	2026-12-02T10:05:03.3309771Z   AWS_DEFAULT_REGION: eu-north-1
+Log in to ECR	2026-12-02T10:05:03.3310164Z   AWS_ACCESS_KEY_ID: ***
+Log in to ECR	2026-12-02T10:05:03.3310489Z   AWS_SECRET_ACCESS_KEY: ***
+Log in to ECR	2026-12-02T10:05:03.3314082Z   AWS_SESSION_TOKEN: ***
+Log in to ECR	2026-12-02T10:05:03.3314316Z ##[endgroup]
+Log in to ECR	2026-12-02T10:05:03.4126047Z Using environment variable credentials.
+Log in to ECR	2026-12-02T10:05:03.4291142Z @aws-sdk/core/protocols - WARN - JsonCodec2: you have called a string method on a Uint8Array request body. It has been automatically converted to string. In a future version this will throw an error.
+Log in to ECR	2026-12-02T10:05:03.9212889Z Logging into registry ***.dkr.ecr.eu-north-1.amazonaws.com
+Push the image	2026-12-02T10:05:05.2067192Z ##[group]Run remote="$REGISTRY/$SERVICE:$GITHUB_SHA"
+Push the image	2026-12-02T10:05:05.2068152Z remote="$REGISTRY/$SERVICE:$GITHUB_SHA"
+Push the image	2026-12-02T10:05:05.2068533Z if docker manifest inspect "$remote" > /dev/null 2>&1; then
+Push the image	2026-12-02T10:05:05.2069058Z   echo "The tag $GITHUB_SHA is already in the repository. Nothing is pushed."
+Push the image	2026-12-02T10:05:05.2069469Z else
+Push the image	2026-12-02T10:05:05.2069733Z   docker tag "$IMAGE" "$remote"
+Push the image	2026-12-02T10:05:05.2070050Z   docker push "$remote"
+Push the image	2026-12-02T10:05:05.2070331Z fi
+Push the image	2026-12-02T10:05:05.2070627Z echo "image=$remote" >> "$GITHUB_OUTPUT"
+Push the image	2026-12-02T10:05:05.2099405Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Push the image	2026-12-02T10:05:05.2099855Z env:
+Push the image	2026-12-02T10:05:05.2100132Z   AWS_REGION: eu-north-1
+Push the image	2026-12-02T10:05:05.2100507Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Push the image	2026-12-02T10:05:05.2100916Z   SERVICE: confidential-playtest
+Push the image	2026-12-02T10:05:05.2101200Z   AWS_DEFAULT_REGION: eu-north-1
+Push the image	2026-12-02T10:05:05.2101805Z   AWS_ACCESS_KEY_ID: ***
+Push the image	2026-12-02T10:05:05.2102181Z   AWS_SECRET_ACCESS_KEY: ***
+Push the image	2026-12-02T10:05:05.2105932Z   AWS_SESSION_TOKEN: ***
+Push the image	2026-12-02T10:05:05.2106280Z   REGISTRY: ***.dkr.ecr.eu-north-1.amazonaws.com
+Push the image	2026-12-02T10:05:05.2106607Z ##[endgroup]
+Push the image	2026-12-02T10:05:07.8782104Z The push refers to repository [***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest]
+Push the image	2026-12-02T10:05:08.4972205Z a53749de6fb8: Preparing
+Push the image	2026-12-02T10:05:08.4972714Z 0762a1f6557d: Preparing
+Push the image	2026-12-02T10:05:08.4973238Z f0e426085738: Preparing
+Push the image	2026-12-02T10:05:08.4973557Z ad51d0769d16: Preparing
+Push the image	2026-12-02T10:05:08.4974067Z 4cde6b0bb6f5: Preparing
+Push the image	2026-12-02T10:05:08.4974371Z bd3cdfae1d3f: Preparing
+Push the image	2026-12-02T10:05:08.4974760Z 6f1cdceb6a31: Preparing
+Push the image	2026-12-02T10:05:08.4975093Z af5aa97ebe6c: Preparing
+Push the image	2026-12-02T10:05:08.4975460Z 4d049f83d9cf: Preparing
+Push the image	2026-12-02T10:05:08.4975808Z 275a30dd8ce9: Preparing
+Push the image	2026-12-02T10:05:08.4976133Z b5764396d8d3: Preparing
+Push the image	2026-12-02T10:05:08.4976558Z b64fe4bb89ff: Preparing
+Push the image	2026-12-02T10:05:08.4976983Z 621c35e751a5: Preparing
+Push the image	2026-12-02T10:05:08.4977537Z a840dc2895e4: Preparing
+Push the image	2026-12-02T10:05:08.4977904Z 4d049f83d9cf: Waiting
+Push the image	2026-12-02T10:05:08.4978208Z b64fe4bb89ff: Waiting
+Push the image	2026-12-02T10:05:08.4978564Z 621c35e751a5: Waiting
+Push the image	2026-12-02T10:05:08.4978916Z a840dc2895e4: Waiting
+Push the image	2026-12-02T10:05:08.4979278Z af5aa97ebe6c: Waiting
+Push the image	2026-12-02T10:05:08.4984906Z 275a30dd8ce9: Waiting
+Push the image	2026-12-02T10:05:08.4985262Z b5764396d8d3: Waiting
+Push the image	2026-12-02T10:05:08.4985791Z bd3cdfae1d3f: Waiting
+Push the image	2026-12-02T10:05:08.4986118Z 6f1cdceb6a31: Waiting
+Push the image	2026-12-02T10:05:11.4220738Z f0e426085738: Pushed
+Push the image	2026-12-02T10:05:11.9084604Z 0762a1f6557d: Pushed
+Push the image	2026-12-02T10:05:12.0852751Z ad51d0769d16: Pushed
+Push the image	2026-12-02T10:05:12.0905481Z 4cde6b0bb6f5: Pushed
+Push the image	2026-12-02T10:05:12.7292479Z a53749de6fb8: Pushed
+Push the image	2026-12-02T10:05:15.0729416Z bd3cdfae1d3f: Pushed
+Push the image	2026-12-02T10:05:15.3728883Z 6f1cdceb6a31: Pushed
+Push the image	2026-12-02T10:05:15.5887927Z 4d049f83d9cf: Pushed
+Push the image	2026-12-02T10:05:15.5981706Z af5aa97ebe6c: Pushed
+Push the image	2026-12-02T10:05:15.7192160Z 275a30dd8ce9: Pushed
+Push the image	2026-12-02T10:05:18.5044595Z b5764396d8d3: Pushed
+Push the image	2026-12-02T10:05:18.6600060Z 621c35e751a5: Pushed
+Push the image	2026-12-02T10:05:18.8409858Z b64fe4bb89ff: Pushed
+Push the image	2026-12-02T10:05:18.8846771Z a840dc2895e4: Pushed
+Push the image	2026-12-02T10:05:23.2379724Z e1752d8b9446690ad102885b7c7dea9790946e82: digest: sha256:22296e6442e90e5e76218f0488cc3c2ed9ce299dd51d1d31a3d3e995ca75b3b3 size: 3233
+Deploy the service	2026-12-02T10:05:23.2462854Z ##[group]Run aws-actions/amazon-ecs-deploy-express-service@7c48a2de16441d528a3c89829831968dc1455010
+Deploy the service	2026-12-02T10:05:23.2463419Z with:
+Deploy the service	2026-12-02T10:05:23.2463742Z   service-name: confidential-playtest
+Deploy the service	2026-12-02T10:05:23.2464380Z   image: ***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Deploy the service	2026-12-02T10:05:23.2464979Z   execution-role-arn: arn:aws:iam::***:role/confidential-playtest-execution
+Deploy the service	2026-12-02T10:05:23.2465541Z   infrastructure-role-arn: arn:aws:iam::***:role/confidential-playtest-infrastructure
+Deploy the service	2026-12-02T10:05:23.2466138Z   container-port: 8080
+Deploy the service	2026-12-02T10:05:23.2466447Z   health-check-path: /healthz
+Deploy the service	2026-12-02T10:05:23.2466736Z   log-group: /ecs/confidential-playtest
+Deploy the service	2026-12-02T10:05:23.2467047Z   cpu: 256
+Deploy the service	2026-12-02T10:05:23.2467530Z   memory: 512
+Deploy the service	2026-12-02T10:05:23.2467808Z   min-task-count: 1
+Deploy the service	2026-12-02T10:05:23.2468086Z   max-task-count: 1
+Deploy the service	2026-12-02T10:05:23.2468311Z   cluster: default
+Deploy the service	2026-12-02T10:05:23.2468629Z   mutate-tags-on-update: false
+Deploy the service	2026-12-02T10:05:23.2469024Z env:
+Deploy the service	2026-12-02T10:05:23.2469285Z   AWS_REGION: eu-north-1
+Deploy the service	2026-12-02T10:05:23.2469623Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Deploy the service	2026-12-02T10:05:23.2470050Z   SERVICE: confidential-playtest
+Deploy the service	2026-12-02T10:05:23.2470346Z   AWS_DEFAULT_REGION: eu-north-1
+Deploy the service	2026-12-02T10:05:23.2470667Z   AWS_ACCESS_KEY_ID: ***
+Deploy the service	2026-12-02T10:05:23.2471005Z   AWS_SECRET_ACCESS_KEY: ***
+Deploy the service	2026-12-02T10:05:23.2474726Z   AWS_SESSION_TOKEN: ***
+Deploy the service	2026-12-02T10:05:23.2474993Z ##[endgroup]
+Deploy the service	2026-12-02T10:05:23.3281209Z Amazon ECS Deploy Express Service action started
+Deploy the service	2026-12-02T10:05:23.3282670Z Container image: ***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Deploy the service	2026-12-02T10:05:23.3315408Z Constructed service ARN: arn:aws:ecs:eu-north-1:***:service/default/confidential-playtest
+Deploy the service	2026-12-02T10:05:23.3316082Z Checking if service exists...
+Deploy the service	2026-12-02T10:05:23.8559704Z Service or cluster not found, will create new service
+Deploy the service	2026-12-02T10:05:23.8560314Z Will CREATE new service
+Deploy the service	2026-12-02T10:05:23.8560862Z Creating Express Gateway service...
+Deploy the service	2026-12-02T10:05:26.3110526Z Service created successfully
+Deploy the service	2026-12-02T10:05:26.3113113Z Service ARN: arn:aws:ecs:eu-north-1:***:service/default/confidential-playtest
+Deploy the service	2026-12-02T10:05:26.3115132Z Waiting for service deployment to complete...
+Deploy the service	2026-12-02T10:05:26.7893944Z Found 0 deployment(s) created after 2026-12-02T10:05:23.855Z
+Deploy the service	2026-12-02T10:05:42.5948964Z Found 1 deployment(s) created after 2026-12-02T10:05:23.855Z
+Deploy the service	2026-12-02T10:05:42.5949938Z Monitoring deployment: arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6
+Deploy the service	2026-12-02T10:05:42.8268665Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:05:58.6355911Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:06:14.4457381Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:06:30.2930568Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:06:46.0929850Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:07:01.9140025Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:07:17.7158880Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:07:33.5262394Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:07:49.3629027Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:08:05.1812329Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:08:20.9916172Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:08:36.8239375Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:08:52.6248000Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:09:08.4344806Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:09:24.2221650Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:09:40.0436442Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:09:55.8491550Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:10:11.6714073Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:10:27.4607958Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:10:43.2611822Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: IN_PROGRESS. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:10:59.0660612Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/ttGlLvQx245bjxf2vMNl6 status: SUCCESSFUL. Will re-poll in 15 seconds...
+Deploy the service	2026-12-02T10:10:59.0661722Z Deployment completed successfully
+Deploy the service	2026-12-02T10:10:59.0662389Z Service endpoint: https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws
+Check /healthz on the deployed service	2026-12-02T10:10:59.0752626Z ##[group]Run if [ -z "$ENDPOINT" ]; then
+Check /healthz on the deployed service	2026-12-02T10:10:59.0753013Z if [ -z "$ENDPOINT" ]; then
+Check /healthz on the deployed service	2026-12-02T10:10:59.0753368Z   echo "The deploy step gave no address for the service."
+Check /healthz on the deployed service	2026-12-02T10:10:59.0753706Z   exit 1
+Check /healthz on the deployed service	2026-12-02T10:10:59.0753982Z fi
+Check /healthz on the deployed service	2026-12-02T10:10:59.0754277Z url="https://${ENDPOINT#https://}"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0754634Z echo "url=$url/healthz" >> "$GITHUB_OUTPUT"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0754965Z 
+Check /healthz on the deployed service	2026-12-02T10:10:59.0755241Z for attempt in $(seq 1 40); do
+Check /healthz on the deployed service	2026-12-02T10:10:59.0755637Z   response=$(curl --fail --silent --show-error --max-time 10 "$url/healthz" || true)
+Check /healthz on the deployed service	2026-12-02T10:10:59.0756238Z   if echo "$response" | jq --exit-status --arg version "$GITHUB_SHA" '.version == $version' > /dev/null 2>&1; then
+Check /healthz on the deployed service	2026-12-02T10:10:59.0756736Z     echo "$response"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0757109Z     {
+Check /healthz on the deployed service	2026-12-02T10:10:59.0757553Z       echo "### Deploy"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0757931Z       echo "- Service: $url"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0758281Z       echo "- \`/healthz\` answered \`$response\`"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0758649Z     } >> "$GITHUB_STEP_SUMMARY"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0758959Z     exit 0
+Check /healthz on the deployed service	2026-12-02T10:10:59.0759219Z   fi
+Check /healthz on the deployed service	2026-12-02T10:10:59.0759585Z   echo "Attempt $attempt: no answer with this commit yet. Last answer: $response"
+Check /healthz on the deployed service	2026-12-02T10:10:59.0760132Z   sleep 15
+Check /healthz on the deployed service	2026-12-02T10:10:59.0760397Z done
+Check /healthz on the deployed service	2026-12-02T10:10:59.0760650Z 
+Check /healthz on the deployed service	2026-12-02T10:10:59.0760960Z echo "The service did not answer with commit $GITHUB_SHA."
+Check /healthz on the deployed service	2026-12-02T10:10:59.0761336Z exit 1
+Check /healthz on the deployed service	2026-12-02T10:10:59.0791668Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check /healthz on the deployed service	2026-12-02T10:10:59.0792122Z env:
+Check /healthz on the deployed service	2026-12-02T10:10:59.0792543Z   AWS_REGION: eu-north-1
+Check /healthz on the deployed service	2026-12-02T10:10:59.0792883Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Check /healthz on the deployed service	2026-12-02T10:10:59.0793322Z   SERVICE: confidential-playtest
+Check /healthz on the deployed service	2026-12-02T10:10:59.0793871Z   AWS_DEFAULT_REGION: eu-north-1
+Check /healthz on the deployed service	2026-12-02T10:10:59.0794298Z   AWS_ACCESS_KEY_ID: ***
+Check /healthz on the deployed service	2026-12-02T10:10:59.0794645Z   AWS_SECRET_ACCESS_KEY: ***
+Check /healthz on the deployed service	2026-12-02T10:10:59.0798430Z   AWS_SESSION_TOKEN: ***
+Check /healthz on the deployed service	2026-12-02T10:10:59.0798911Z   ENDPOINT: https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws
+Check /healthz on the deployed service	2026-12-02T10:10:59.0799665Z ##[endgroup]
+Check /healthz on the deployed service	2026-12-02T10:10:59.5567502Z {"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+Post Log in to ECR	2026-12-02T10:10:59.5636079Z Post job cleanup.
+Post Log in to ECR	2026-12-02T10:10:59.6170058Z Logging out of registry ***.dkr.ecr.eu-north-1.amazonaws.com
+Post Log in to AWS	2026-12-02T10:10:59.6604065Z Post job cleanup.
+Complete job	2026-12-02T10:10:59.7280919Z Evaluate and set environment url
+Complete job	2026-12-02T10:10:59.7284049Z Evaluated environment url: https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz
+Complete job	2026-12-02T10:10:59.7284890Z Cleaning up orphan processes
+Complete job	2026-12-02T10:10:59.7549230Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: aws-actions/amazon-ecs-deploy-express-service@7c48a2de16441d528a3c89829831968dc1455010. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

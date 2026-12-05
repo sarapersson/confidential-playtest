@@ -1,0 +1,35 @@
+# aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-deploy
+#   --action-names <action> --resource-arns <resource>
+#   --context-entries ContextKeyName=aws:RequestedRegion,ContextKeyValues=eu-north-1,ContextKeyType=string
+#   [ContextKeyName=iam:PassedToService,ContextKeyValues=<service>,ContextKeyType=string]
+#   --query "EvaluationResults[0].EvalDecision"
+# One call per line. Columns: decision, action, resource.
+
+# Actions that the policy is meant to allow
+allowed        ecr:GetAuthorizationToken            *
+allowed        ecr:PutImage                         arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/confidential-playtest
+allowed        ecr:BatchGetImage                    arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/confidential-playtest
+allowed        ecs:CreateCluster                    arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:cluster/default
+allowed        ecs:CreateExpressGatewayService      arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/confidential-playtest
+allowed        ecs:UpdateExpressGatewayService      arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/confidential-playtest
+allowed        ecs:RegisterTaskDefinition           arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:task-definition/default-confidential-playtest:1
+allowed        ecs:CreateGateway                    arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:gateway/example
+allowed        ecs:TagResource                      arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:gateway/example
+allowed        iam:PassRole                         arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-execution  (passed to ecs-tasks.amazonaws.com)
+allowed        iam:PassRole                         arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-infrastructure  (passed to ecs.amazonaws.com)
+
+# Actions that the policy is meant to deny
+implicitDeny   ecr:PutImage                         arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/another-repository
+implicitDeny   ecr:PutImageTagMutability            arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/confidential-playtest
+implicitDeny   ecr:DeleteRepository                 arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/confidential-playtest
+implicitDeny   ecs:UpdateExpressGatewayService      arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/another-service
+implicitDeny   ecs:CreateCluster                    arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:cluster/another-cluster
+implicitDeny   ecs:DeleteCluster                    arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:cluster/default
+implicitDeny   ecs:DeleteExpressGatewayService      arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/confidential-playtest
+implicitDeny   ecs:DeleteGateway                    arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:gateway/example
+implicitDeny   iam:PassRole                         arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-execution  (passed to ec2.amazonaws.com)
+implicitDeny   iam:PassRole                         arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-deploy  (passed to ecs.amazonaws.com)
+implicitDeny   iam:CreateRole                       arn:aws:iam::XXXXXXXXXXXX:role/another-role
+implicitDeny   logs:DeleteLogGroup                  arn:aws:logs:eu-north-1:XXXXXXXXXXXX:log-group:/ecs/confidential-playtest
+implicitDeny   s3:GetObject                         arn:aws:s3:::<state-bucket>/confidential-playtest/terraform.tfstate
+implicitDeny   s3:PutObject                         arn:aws:s3:::<state-bucket>/confidential-playtest/terraform.tfstate

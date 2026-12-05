@@ -1,0 +1,62 @@
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46856009361/attempts/1
+{
+  "id": 46856009361,
+  "run_attempt": 1,
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "e1752d8b9446690ad102885b7c7dea9790946e82",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-02T09:56:05Z",
+  "updated_at": "2026-12-02T09:57:00Z",
+  "html_url": "https://github.com/sarapersson/confidential-playtest/actions/runs/46856009361"
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46856009361/attempts/1/jobs, one job per line
+{"name":"Check the Terraform code","conclusion":"success","started_at":"2026-12-02T09:56:07Z","completed_at":"2026-12-02T09:56:59Z"}
+{"name":"Build and scan the image","conclusion":"success","started_at":"2026-12-02T09:56:07Z","completed_at":"2026-12-02T09:56:58Z"}
+{"name":"Test and scan the code","conclusion":"success","started_at":"2026-12-02T09:56:08Z","completed_at":"2026-12-02T09:56:40Z"}
+{"name":"Deploy to AWS","conclusion":"skipped","started_at":"2026-12-02T09:57:00Z","completed_at":"2026-12-02T09:56:59Z"}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46856009361/attempts/2
+{
+  "id": 46856009361,
+  "run_attempt": 2,
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "e1752d8b9446690ad102885b7c7dea9790946e82",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-02T10:03:49Z",
+  "updated_at": "2026-12-02T10:11:04Z",
+  "html_url": "https://github.com/sarapersson/confidential-playtest/actions/runs/46856009361"
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46856009361/attempts/2/jobs, one job per line
+{"name":"Build and scan the image","conclusion":"success","started_at":"2026-12-02T10:03:53Z","completed_at":"2026-12-02T10:04:44Z"}
+{"name":"Test and scan the code","conclusion":"success","started_at":"2026-12-02T10:03:53Z","completed_at":"2026-12-02T10:04:17Z"}
+{"name":"Check the Terraform code","conclusion":"success","started_at":"2026-12-02T10:03:54Z","completed_at":"2026-12-02T10:04:46Z"}
+{"name":"Deploy to AWS","conclusion":"success","started_at":"2026-12-02T10:04:51Z","completed_at":"2026-12-02T10:11:03Z"}
+
+# The same call for attempt 2: the steps of the job "Deploy to AWS", one step per line
+{"name":"Set up job","conclusion":"success","started_at":"2026-12-02T10:04:52Z","completed_at":"2026-12-02T10:04:55Z"}
+{"name":"Check that the role is configured","conclusion":"success","started_at":"2026-12-02T10:04:55Z","completed_at":"2026-12-02T10:04:56Z"}
+{"name":"Download the image","conclusion":"success","started_at":"2026-12-02T10:04:56Z","completed_at":"2026-12-02T10:05:01Z"}
+{"name":"Load the image","conclusion":"success","started_at":"2026-12-02T10:05:01Z","completed_at":"2026-12-02T10:05:01Z"}
+{"name":"Log in to AWS","conclusion":"success","started_at":"2026-12-02T10:05:01Z","completed_at":"2026-12-02T10:05:03Z"}
+{"name":"Log in to ECR","conclusion":"success","started_at":"2026-12-02T10:05:03Z","completed_at":"2026-12-02T10:05:05Z"}
+{"name":"Push the image","conclusion":"success","started_at":"2026-12-02T10:05:05Z","completed_at":"2026-12-02T10:05:23Z"}
+{"name":"Deploy the service","conclusion":"success","started_at":"2026-12-02T10:05:23Z","completed_at":"2026-12-02T10:10:59Z"}
+{"name":"Check /healthz on the deployed service","conclusion":"success","started_at":"2026-12-02T10:10:59Z","completed_at":"2026-12-02T10:10:59Z"}
+{"name":"Post Log in to ECR","conclusion":"success","started_at":"2026-12-02T10:10:59Z","completed_at":"2026-12-02T10:10:59Z"}
+{"name":"Post Log in to AWS","conclusion":"success","started_at":"2026-12-02T10:10:59Z","completed_at":"2026-12-02T10:10:59Z"}
+{"name":"Complete job","conclusion":"success","started_at":"2026-12-02T10:10:59Z","completed_at":"2026-12-02T10:10:59Z"}
+
+# gh api repos/sarapersson/confidential-playtest/actions/variables: when the variable that switches deploy on was created
+{"name":"DEPLOY_ENABLED","value":"true","created_at":"2026-12-02T10:01:16Z"}
+
+# gh api repos/sarapersson/confidential-playtest/deployments
+{"id":8222661693,"ref":"main","sha":"e1752d8b9446690ad102885b7c7dea9790946e82","task":"deploy","environment":"production","created_at":"2026-12-02T10:04:47Z"}
+
+# gh api repos/sarapersson/confidential-playtest/deployments/8222661693/statuses: the newest status of that deployment
+{"state":"success","environment":"production","environment_url":"https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz","created_at":"2026-12-02T10:11:04Z"}

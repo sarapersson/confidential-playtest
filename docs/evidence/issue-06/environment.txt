@@ -1,0 +1,64 @@
+# gh api repos/sarapersson/confidential-playtest/environments/production
+{
+  "name": "production",
+  "created_at": "2026-12-01T23:40:29Z",
+  "updated_at": "2026-12-01T23:40:29Z",
+  "can_admins_bypass": true,
+  "protection_rules": [
+    {
+      "type": "branch_policy"
+    }
+  ],
+  "deployment_branch_policy": {
+    "protected_branches": false,
+    "custom_branch_policies": true
+  }
+}
+
+# gh api repos/sarapersson/confidential-playtest/environments/production/deployment-branch-policies
+{
+  "total_count": 1,
+  "branch_policies": [
+    {
+      "name": "main",
+      "type": "branch"
+    }
+  ]
+}
+
+# gh api repos/sarapersson/confidential-playtest/environments/production/secrets (names only; GitHub never returns the values)
+{
+  "total_count": 1,
+  "secrets": [
+    {
+      "name": "AWS_DEPLOY_ROLE_ARN",
+      "created_at": "2026-12-02T10:00:59Z",
+      "updated_at": "2026-12-02T10:00:59Z"
+    }
+  ]
+}
+
+# gh api repos/sarapersson/confidential-playtest/environments/production/variables
+{
+  "variables": [],
+  "total_count": 0
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/secrets
+{
+  "total_count": 0,
+  "secrets": []
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/variables
+{
+  "variables": [
+    {
+      "name": "DEPLOY_ENABLED",
+      "value": "true",
+      "created_at": "2026-12-02T10:01:16Z",
+      "updated_at": "2026-12-02T10:01:16Z"
+    }
+  ],
+  "total_count": 1
+}

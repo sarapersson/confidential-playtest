@@ -1,0 +1,41 @@
+# The script of the step "Check /healthz on the deployed service", taken from ci.yml at commit e1752d8
+# and run by hand with the shell options that GitHub uses (bash --noprofile --norc -e -o pipefail).
+# Two changes, so that a failing case takes seconds: 2 attempts instead of 40, and 1 second between
+# them instead of 15. The address is the deployed service.
+
+# diff between the script in ci.yml and the script that was run
+8c8
+< for attempt in $(seq 1 40); do
+---
+> for attempt in $(seq 1 2); do
+20c20
+<   sleep 15
+---
+>   sleep 1
+
+# The service answers with the commit that is asked for
+# ENDPOINT=https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws GITHUB_SHA=e1752d8b9446690ad102885b7c7dea9790946e82
+{"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+# exit code 0
+
+# The service answers with another commit than the one that is asked for
+# ENDPOINT=https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws GITHUB_SHA=0000000000000000000000000000000000000000
+Attempt 1: no answer with this commit yet. Last answer: {"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+Attempt 2: no answer with this commit yet. Last answer: {"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+The service did not answer with commit 0000000000000000000000000000000000000000.
+# exit code 1
+
+# The deploy step gave no address
+# ENDPOINT=<empty> GITHUB_SHA=e1752d8b9446690ad102885b7c7dea9790946e82
+The deploy step gave no address for the service.
+# exit code 1
+
+# Nothing answers on the address
+# ENDPOINT=https://localhost:9 GITHUB_SHA=e1752d8b9446690ad102885b7c7dea9790946e82
+curl: (7) Failed to connect to localhost:9 after 0 ms: Could not connect to server
+Attempt 1: no answer with this commit yet. Last answer: 
+curl: (7) Failed to connect to localhost:9 after 0 ms: Could not connect to server
+Attempt 2: no answer with this commit yet. Last answer: 
+The service did not answer with commit e1752d8b9446690ad102885b7c7dea9790946e82.
+# exit code 1
+

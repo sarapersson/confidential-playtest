@@ -1,0 +1,315 @@
+# Read from AWS in eu-north-1 with read-only commands. In every command and in the output,
+# <state-bucket> stands for the name of the state bucket and XXXXXXXXXXXX for the account ID.
+
+## The state bucket
+
+# aws s3api get-bucket-versioning --bucket <state-bucket>
+# exit code 0
+{
+    "Status": "Enabled"
+}
+
+# aws s3api get-bucket-encryption --bucket <state-bucket>
+# exit code 0
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+
+# aws s3api get-public-access-block --bucket <state-bucket>
+# exit code 0
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+# aws s3api get-bucket-policy --bucket <state-bucket> --query Policy --output text | jq .
+# exit code 0
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyRequestsWithoutTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::<state-bucket>/*",
+        "arn:aws:s3:::<state-bucket>"
+      ],
+      "Condition": {
+        "Bool": {
+          "aws:SecureTransport": "false"
+        }
+      }
+    }
+  ]
+}
+
+# aws s3api list-object-versions --bucket <state-bucket> --query "{Versions: Versions[].[Key, LastModified, IsLatest], DeleteMarkers: DeleteMarkers[].[Key, LastModified, IsLatest]}" --output json | jq -c ".Versions[], \"delete markers:\", .DeleteMarkers[]"
+# exit code 0
+["confidential-playtest/terraform.tfstate","2026-12-02T09:49:01+00:00",true]
+["confidential-playtest/terraform.tfstate","2026-12-02T01:22:56+00:00",false]
+["confidential-playtest/terraform.tfstate","2026-12-01T23:50:12+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T09:48:58+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T09:48:23+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T01:22:53+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T01:22:12+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-01T23:50:07+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-01T23:48:45+00:00",false]
+"delete markers:"
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T09:49:01+00:00",true]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T09:48:27+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T01:22:57+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-02T01:22:16+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-01T23:50:12+00:00",false]
+["confidential-playtest/terraform.tfstate.tflock","2026-12-01T23:48:48+00:00",false]
+
+## The ECR repository
+
+# aws ecr describe-repositories --repository-names confidential-playtest --query "repositories[0].{name: repositoryName, tags: imageTagMutability, scanOnPush: imageScanningConfiguration.scanOnPush, encryption: encryptionConfiguration.encryptionType}"
+# exit code 0
+{
+    "name": "confidential-playtest",
+    "tags": "IMMUTABLE",
+    "scanOnPush": true,
+    "encryption": "AES256"
+}
+
+# aws ecr describe-images --repository-name confidential-playtest --query "imageDetails[].{tags: imageTags, digest: imageDigest, pushedAt: imagePushedAt, scanStatus: imageScanStatus}"
+# exit code 0
+[
+    {
+        "tags": [
+            "e1752d8b9446690ad102885b7c7dea9790946e82"
+        ],
+        "digest": "sha256:22296e6442e90e5e76218f0488cc3c2ed9ce299dd51d1d31a3d3e995ca75b3b3",
+        "pushedAt": "2026-12-02T11:05:22.960000+01:00",
+        "scanStatus": null
+    }
+]
+
+## The log group
+
+# aws logs describe-log-groups --log-group-name-prefix /ecs/confidential-playtest --query "logGroups[].{name: logGroupName, retentionInDays: retentionInDays}"
+# exit code 0
+[
+    {
+        "name": "/ecs/confidential-playtest",
+        "retentionInDays": 30
+    }
+]
+
+## The OIDC provider
+
+# aws iam list-open-id-connect-providers
+# exit code 0
+{
+    "OpenIDConnectProviderList": [
+        {
+            "Arn": "arn:aws:iam::XXXXXXXXXXXX:oidc-provider/token.actions.githubusercontent.com"
+        }
+    ]
+}
+
+# aws iam get-open-id-connect-provider --open-id-connect-provider-arn arn:aws:iam::XXXXXXXXXXXX:oidc-provider/token.actions.githubusercontent.com --query "{Url: Url, ClientIDList: ClientIDList}"
+# exit code 0
+{
+    "Url": "token.actions.githubusercontent.com",
+    "ClientIDList": [
+        "sts.amazonaws.com"
+    ]
+}
+
+## The roles
+
+# aws iam get-role --role-name confidential-playtest-deploy --query Role.AssumeRolePolicyDocument
+# exit code 0
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Federated": "arn:aws:iam::XXXXXXXXXXXX:oidc-provider/token.actions.githubusercontent.com"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+                "StringEquals": {
+                    "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                    "token.actions.githubusercontent.com:sub": "repo:sarapersson@30837182/confidential-playtest@1466689277:environment:production"
+                }
+            }
+        }
+    ]
+}
+
+# aws iam list-attached-role-policies --role-name confidential-playtest-deploy --query "AttachedPolicies[].PolicyArn"
+# exit code 0
+[]
+
+# aws iam list-role-policies --role-name confidential-playtest-deploy --query PolicyNames
+# exit code 0
+[
+    "deploy"
+]
+
+# aws iam get-role --role-name confidential-playtest-execution --query Role.AssumeRolePolicyDocument
+# exit code 0
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "ecs-tasks.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+# aws iam list-attached-role-policies --role-name confidential-playtest-execution --query "AttachedPolicies[].PolicyArn"
+# exit code 0
+[
+    "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+]
+
+# aws iam list-role-policies --role-name confidential-playtest-execution --query PolicyNames
+# exit code 0
+[]
+
+# aws iam get-role --role-name confidential-playtest-infrastructure --query Role.AssumeRolePolicyDocument
+# exit code 0
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "ecs.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+        }
+    ]
+}
+
+# aws iam list-attached-role-policies --role-name confidential-playtest-infrastructure --query "AttachedPolicies[].PolicyArn"
+# exit code 0
+[
+    "arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRoleforExpressGatewayServices"
+]
+
+# aws iam list-role-policies --role-name confidential-playtest-infrastructure --query PolicyNames
+# exit code 0
+[]
+
+# aws iam get-role-policy --role-name confidential-playtest-deploy --policy-name deploy --query PolicyDocument
+# exit code 0
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ecr:GetAuthorizationToken",
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "LogInToEcr"
+        },
+        {
+            "Action": [
+                "ecr:UploadLayerPart",
+                "ecr:PutImage",
+                "ecr:InitiateLayerUpload",
+                "ecr:CompleteLayerUpload",
+                "ecr:BatchGetImage",
+                "ecr:BatchCheckLayerAvailability"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecr:eu-north-1:XXXXXXXXXXXX:repository/confidential-playtest",
+            "Sid": "PushTheImage"
+        },
+        {
+            "Action": [
+                "ecs:UpdateExpressGatewayService",
+                "ecs:UntagResource",
+                "ecs:TagResource",
+                "ecs:ListServiceDeployments",
+                "ecs:DescribeServices",
+                "ecs:DescribeServiceDeployments",
+                "ecs:DescribeExpressGatewayService",
+                "ecs:DescribeClusters",
+                "ecs:CreateExpressGatewayService",
+                "ecs:CreateCluster"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/confidential-playtest",
+                "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service-deployment/default/confidential-playtest/*",
+                "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:cluster/default"
+            ],
+            "Sid": "DeployTheService"
+        },
+        {
+            "Action": [
+                "ecs:UntagResource",
+                "ecs:TagResource",
+                "ecs:RegisterTaskDefinition"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:task-definition/*",
+            "Sid": "RegisterTheTaskDefinition"
+        },
+        {
+            "Action": [
+                "ecs:TagResource",
+                "ecs:CreateGateway",
+                "ecs:AssociateGatewayWithCluster"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:gateway/*",
+            "Sid": "CreateTheGateway"
+        },
+        {
+            "Action": "iam:PassRole",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": [
+                        "ecs.amazonaws.com",
+                        "ecs-tasks.amazonaws.com"
+                    ]
+                }
+            },
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-infrastructure",
+                "arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-execution"
+            ],
+            "Sid": "PassTheTwoRolesToEcs"
+        }
+    ]
+}
+
+# aws iam get-role --role-name AWSServiceRoleForECS --query "Role.{name: RoleName, path: Path}"
+# exit code 0
+{
+    "name": "AWSServiceRoleForECS",
+    "path": "/aws-service-role/ecs.amazonaws.com/"
+}
+

@@ -1,0 +1,104 @@
+# The deployed service, read from AWS and asked over the network. XXXXXXXXXXXX stands for the account ID.
+
+# aws ecs describe-express-gateway-service --service-arn arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service/default/confidential-playtest | jq (the network IDs left out)
+# exit code 0
+{
+  "serviceName": "confidential-playtest",
+  "cluster": "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:cluster/default",
+  "status": {
+    "statusCode": "ACTIVE"
+  },
+  "infrastructureRoleArn": "arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-infrastructure",
+  "createdAt": "2026-12-02T11:05:26.051000+01:00",
+  "updatedAt": "2026-12-02T11:05:26.182000+01:00",
+  "activeConfigurations": [
+    {
+      "serviceRevisionArn": "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:service-revision/default/confidential-playtest/8689651084522403720",
+      "executionRoleArn": "arn:aws:iam::XXXXXXXXXXXX:role/confidential-playtest-execution",
+      "taskDefinitionArn": "arn:aws:ecs:eu-north-1:XXXXXXXXXXXX:task-definition/default-confidential-playtest:1",
+      "cpu": "256",
+      "memory": "512",
+      "cpuArchitecture": "X86_64",
+      "healthCheckPath": "/healthz",
+      "primaryContainer": {
+        "image": "XXXXXXXXXXXX.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82",
+        "containerPort": 8080,
+        "awsLogsConfiguration": {
+          "logGroup": "/ecs/confidential-playtest",
+          "logStreamPrefix": "ecs"
+        },
+        "environment": []
+      },
+      "scalingTarget": {
+        "minTaskCount": 1,
+        "maxTaskCount": 1,
+        "autoScalingMetric": "AVERAGE_CPU",
+        "autoScalingTargetValue": 60
+      },
+      "ingressPaths": [
+        {
+          "accessType": "PUBLIC",
+          "endpoint": "https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws"
+        }
+      ],
+      "createdAt": "2026-12-02T11:05:26.051000+01:00"
+    }
+  ]
+}
+
+# aws ecs describe-services --cluster default --services confidential-playtest --query "services[0].{status: status, desiredCount: desiredCount, runningCount: runningCount}"
+# exit code 0
+{
+    "status": "ACTIVE",
+    "desiredCount": 1,
+    "runningCount": 1
+}
+
+# aws ecs describe-tasks --cluster default --tasks $(aws ecs list-tasks --cluster default --service-name confidential-playtest --query "taskArns[]" --output text) --query "tasks[].{lastStatus: lastStatus, launchType: launchType, cpu: cpu, memory: memory, image: containers[0].image, imageDigest: containers[0].imageDigest, startedAt: startedAt}"
+# exit code 0
+[
+    {
+        "lastStatus": "RUNNING",
+        "launchType": "FARGATE",
+        "cpu": "256",
+        "memory": "512",
+        "image": "XXXXXXXXXXXX.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82",
+        "imageDigest": "sha256:22296e6442e90e5e76218f0488cc3c2ed9ce299dd51d1d31a3d3e995ca75b3b3",
+        "startedAt": "2026-12-02T11:10:12.401000+01:00"
+    }
+]
+
+# aws elbv2 describe-load-balancers --query "LoadBalancers[].{type: Type, scheme: Scheme, state: State.Code}"
+# exit code 0
+[
+    {
+        "type": "application",
+        "scheme": "internet-facing",
+        "state": "active"
+    }
+]
+
+# aws elbv2 describe-listeners --load-balancer-arn <the load balancer above> --query "Listeners[].{protocol: Protocol, port: Port, sslPolicy: SslPolicy}"
+# exit code 0
+[
+    {
+        "protocol": "HTTPS",
+        "port": 443,
+        "sslPolicy": "ELBSecurityPolicy-TLS13-1-2-Ext1-PQ-2025-09"
+    }
+]
+
+# curl --silent --show-error --max-time 10 --write-out '\nHTTP %{http_code}, certificate check %{ssl_verify_result} (0 means verified)\n' https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz
+# exit code 0
+{"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+HTTP 200, certificate check 0 (0 means verified)
+
+# curl --silent --show-error --max-time 10 --output /dev/null --write-out 'HTTP %{http_code}\n' https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/
+# exit code 0
+HTTP 404
+
+# curl --silent --show-error --max-time 10 --output /dev/null --write-out 'HTTP %{http_code}\n' http://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz
+# exit code 7
+curl: (7) Failed to connect to co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws:80 after 46 ms: Could not connect to server
+HTTP 000
+

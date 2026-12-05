@@ -1,0 +1,40 @@
+# The scan of the pushed image in ECR, read on 2026-12-05 (CET).
+
+# aws ecr describe-image-scan-findings --repository-name confidential-playtest --image-id imageTag=e1752d8b9446690ad102885b7c7dea9790946e82 --query "{status: imageScanStatus, completedAt: imageScanFindings.imageScanCompletedAt, severityCounts: imageScanFindings.findingSeverityCounts, findings: imageScanFindings.findings}"
+# exit code 0
+{
+    "status": {
+        "status": "COMPLETE",
+        "description": "The scan was completed successfully."
+    },
+    "completedAt": "2026-12-02T11:05:30+01:00",
+    "severityCounts": {},
+    "findings": []
+}
+
+# aws ecr describe-images --repository-name confidential-playtest --query "imageDetails[].{tags: imageTags, pushedAt: imagePushedAt, scanStatus: imageScanStatus, scanFindingsSummary: imageScanFindingsSummary}"
+# exit code 0
+[
+    {
+        "tags": [
+            "e1752d8b9446690ad102885b7c7dea9790946e82"
+        ],
+        "pushedAt": "2026-12-02T11:05:22.960000+01:00",
+        "scanStatus": null,
+        "scanFindingsSummary": null
+    }
+]
+
+# aws ecr get-registry-scanning-configuration --query scanningConfiguration
+# exit code 0
+{
+    "scanType": "BASIC",
+    "rules": []
+}
+
+# aws ecr get-account-setting --name BASIC_SCAN_TYPE_VERSION
+# exit code 0
+{
+    "name": "BASIC_SCAN_TYPE_VERSION",
+    "value": "AWS_NATIVE"
+}

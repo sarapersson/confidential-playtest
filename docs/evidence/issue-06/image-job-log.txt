@@ -1,0 +1,79 @@
+# Run 46856009361, attempt 2, job "Build and scan the image". From: gh run view 46856009361 --attempt 2 --log
+# Step "Build the image": the last lines of the build
+Build the image	2026-12-02T10:04:19.9880428Z #15 writing image sha256:68b298eefd82274e239997f35869efda5ca713ad7bf3daa1980b6c5db44b133d done
+Build the image	2026-12-02T10:04:19.9881183Z #15 naming to docker.io/library/confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82 done
+
+# Step "Start the image and check /healthz": the answer and the result of the comparison
+Start the image and check /healthz	2026-12-02T10:04:20.4953967Z {"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
+Start the image and check /healthz	2026-12-02T10:04:20.4974361Z true
+
+# Step "Fail on a HIGH or CRITICAL finding": the inputs, and from the Trivy command to the end of the report
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971159Z   image-ref: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971448Z   severity: HIGH,CRITICAL
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971636Z   ignore-unfixed: true
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971805Z   exit-code: 1
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971976Z   skip-setup-trivy: true
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.6647814Z Running Trivy with options: trivy image confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.7161456Z 2026-12-02T10:04:37Z	INFO	[vuln] Vulnerability scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.7162082Z 2026-12-02T10:04:37Z	INFO	[secret] Secret scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.7175966Z 2026-12-02T10:04:37Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.7177075Z 2026-12-02T10:04:37Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9209064Z 2026-12-02T10:04:37Z	INFO	Detected OS	family="debian" version="13.8"
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9209879Z 2026-12-02T10:04:37Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=6
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9210492Z 2026-12-02T10:04:37Z	INFO	Number of language-specific files	num=1
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9211018Z 2026-12-02T10:04:37Z	INFO	[gobinary] Detecting vulnerabilities...
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9249876Z 
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9250565Z Report Summary
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9250823Z 
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9251440Z ┌──────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9252002Z │                                    Target                                    │   Type   │ Vulnerabilities │ Secrets │
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9252616Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9253294Z │ confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82 (debian 13.8) │  debian  │        0        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9253871Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9254129Z 
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9254238Z 📣 Notices:
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9254505Z   - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9254708Z 
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9254888Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9255138Z 
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9255353Z │ server                                                                       │ gobinary │        0        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9255826Z └──────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9256150Z Legend:
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9256310Z - '-': Not scanned
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9256513Z - '0': Clean (no security findings detected)
+Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:37.9256672Z 
+
+# Step "Save the image for the deploy job", complete
+Save the image for the deploy job	2026-12-02T10:04:37.9460493Z ##[group]Run docker save "$IMAGE" --output "$RUNNER_TEMP/image.tar"
+Save the image for the deploy job	2026-12-02T10:04:37.9461019Z docker save "$IMAGE" --output "$RUNNER_TEMP/image.tar"
+Save the image for the deploy job	2026-12-02T10:04:37.9496634Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Save the image for the deploy job	2026-12-02T10:04:37.9496936Z env:
+Save the image for the deploy job	2026-12-02T10:04:37.9497198Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Save the image for the deploy job	2026-12-02T10:04:37.9497658Z ##[endgroup]
+
+# Step "Upload the image", complete
+Upload the image	2026-12-02T10:04:38.0459015Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Upload the image	2026-12-02T10:04:38.0459344Z with:
+Upload the image	2026-12-02T10:04:38.0459514Z   name: image
+Upload the image	2026-12-02T10:04:38.0459693Z   path: /home/runner/work/_temp/image.tar
+Upload the image	2026-12-02T10:04:38.0459944Z   if-no-files-found: error
+Upload the image	2026-12-02T10:04:38.0460136Z   retention-days: 1
+Upload the image	2026-12-02T10:04:38.0460324Z   compression-level: 6
+Upload the image	2026-12-02T10:04:38.0460505Z   overwrite: false
+Upload the image	2026-12-02T10:04:38.0460689Z   include-hidden-files: false
+Upload the image	2026-12-02T10:04:38.0460887Z   archive: true
+Upload the image	2026-12-02T10:04:38.0461058Z env:
+Upload the image	2026-12-02T10:04:38.0461303Z   IMAGE: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
+Upload the image	2026-12-02T10:04:38.0461586Z ##[endgroup]
+Upload the image	2026-12-02T10:04:38.1549925Z With the provided path, there will be 1 file uploaded
+Upload the image	2026-12-02T10:04:38.1578322Z Artifact name is valid!
+Upload the image	2026-12-02T10:04:38.1578735Z Root directory input is valid!
+Upload the image	2026-12-02T10:04:38.5977787Z Uploading artifact: image.zip
+Upload the image	2026-12-02T10:04:38.6005270Z Beginning upload of artifact content to blob storage
+Upload the image	2026-12-02T10:04:40.0284271Z Uploaded bytes 6527033
+Upload the image	2026-12-02T10:04:40.1193832Z Finished uploading artifact content to blob storage!
+Upload the image	2026-12-02T10:04:40.1194492Z SHA256 digest of uploaded artifact is 84628d2d0471eb65c0e446c7a6b889c52a13d04a9abab2a65d4745aea5777420
+Upload the image	2026-12-02T10:04:40.1195122Z Finalizing artifact upload
+Upload the image	2026-12-02T10:04:40.7106728Z Artifact image successfully finalized. Artifact ID 15592101571
+Upload the image	2026-12-02T10:04:40.7107499Z Artifact image has been successfully uploaded! Final size is 6527033 bytes. Artifact ID is 15592101571
+Upload the image	2026-12-02T10:04:40.7110112Z Artifact download URL: https://github.com/sarapersson/confidential-playtest/actions/runs/46856009361/artifacts/15592101571
