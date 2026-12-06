@@ -331,3 +331,18 @@ jobs:
 
           echo "The service did not answer with commit $GITHUB_SHA."
           exit 1
+
+  # Test only, never merged. Asks for the "production" environment from a pull
+  # request, which is not the main branch. The environment is expected to
+  # refuse the job before it starts. The job has no access to AWS: it asks for
+  # no token and uses no secret.
+  environment-test:
+    name: Ask for the production environment from another branch
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment:
+      name: production
+    steps:
+      - name: Say that the job started
+        run: echo "The job started, so the environment accepted this branch."
