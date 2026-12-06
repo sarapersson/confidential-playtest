@@ -1,0 +1,58 @@
+# git show 9969e5dca1e5900181f580a7c5383fee03a78e87:.github/workflows/ci.yml, the lines from "on:" to the first job, without the empty lines
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  # Once a day, so that a vulnerability published after the last change is
+  # found without a new pull request. The time is in UTC.
+  schedule:
+    - cron: "23 5 * * *"
+permissions:
+  contents: read
+# A new push to a pull request cancels the run for the previous push. Every
+# other run gets a group of its own, so it is never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+# Naming the shell makes a step fail when any command in a pipe fails.
+defaults:
+  run:
+    shell: bash
+
+# the same file: every line with "permissions", "contents:", "id-token" or "paths"
+15:permissions:
+16:  contents: read
+
+# git show 6a14ec3aac1ea9f791bfd545da9cc9c13101675e:.github/workflows/ci.yml, the lines from "on:" to the first job, without the empty lines
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  # Once a day, so that a vulnerability published after the last change is
+  # found without a new pull request. The time is in UTC.
+  schedule:
+    - cron: "23 5 * * *"
+  # By hand, for example when the daily run did not start. A run that is
+  # started by hand tests and scans, and does not deploy.
+  workflow_dispatch:
+permissions:
+  contents: read
+# A new push to a pull request cancels the run for the previous push. Every
+# other run gets a group of its own, so a newer run never cancels it. The
+# deploy job has a group of its own further down.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+# Naming the shell makes a step fail when any command in a pipe fails.
+defaults:
+  run:
+    shell: bash
+
+# the same file: every line with "permissions", "contents:", "id-token" or "paths"
+19:permissions:
+20:  contents: read
+224:    permissions:
+225:      id-token: write # to ask GitHub for the token that is exchanged for AWS credentials
+

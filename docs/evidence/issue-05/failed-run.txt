@@ -1,0 +1,271 @@
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46705080780
+{
+  "id": 46705080780,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "head_branch": "test/vulnerable-dependency",
+  "head_sha": "413e9e2055d784a3d8bde73b69633d6c85fc512b",
+  "status": "completed",
+  "conclusion": "failure",
+  "run_started_at": "2026-12-01T17:36:17Z",
+  "updated_at": "2026-12-01T17:37:01Z",
+  "html_url": "https://github.com/sarapersson/confidential-playtest/actions/runs/46705080780"
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46705080780/jobs
+[
+  {
+    "name": "Test and scan the code",
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Go",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check formatting",
+        "conclusion": "success"
+      },
+      {
+        "name": "Vet",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check for outdated idioms",
+        "conclusion": "success"
+      },
+      {
+        "name": "Scan for known vulnerabilities",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Lint",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Test",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Post Set up Go",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Post Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "name": "Build and scan the image",
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Start the image and check /healthz",
+        "conclusion": "success"
+      },
+      {
+        "name": "List every finding in the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Fail on a HIGH or CRITICAL finding",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Fail on a HIGH or CRITICAL finding",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post List every finding in the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  }
+]
+
+# From: gh run view 46705080780 --log. The job column is removed.
+
+# Job "Test and scan the code", step "Scan for known vulnerabilities", complete
+Scan for known vulnerabilities	2026-12-01T17:36:43.2606218Z ##[group]Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -show verbose ./...
+Scan for known vulnerabilities	2026-12-01T17:36:43.2606806Z go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -show verbose ./...
+Scan for known vulnerabilities	2026-12-01T17:36:43.2656795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Scan for known vulnerabilities	2026-12-01T17:36:43.2657140Z env:
+Scan for known vulnerabilities	2026-12-01T17:36:43.2657327Z   GOTOOLCHAIN: local
+Scan for known vulnerabilities	2026-12-01T17:36:43.2657541Z ##[endgroup]
+Scan for known vulnerabilities	2026-12-01T17:36:43.3123266Z go: downloading golang.org/x/vuln v1.10.0
+Scan for known vulnerabilities	2026-12-01T17:36:43.5306104Z go: downloading golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb
+Scan for known vulnerabilities	2026-12-01T17:36:43.5354400Z go: downloading golang.org/x/mod v0.43.0
+Scan for known vulnerabilities	2026-12-01T17:36:43.5355281Z go: downloading golang.org/x/tools v0.53.0
+Scan for known vulnerabilities	2026-12-01T17:36:43.6732852Z go: downloading golang.org/x/sync v0.25.0
+Scan for known vulnerabilities	2026-12-01T17:36:50.2929087Z Fetching vulnerabilities from the database...
+Scan for known vulnerabilities	2026-12-01T17:36:50.2929952Z 
+Scan for known vulnerabilities	2026-12-01T17:36:50.7456422Z Checking the code against the vulnerabilities...
+Scan for known vulnerabilities	2026-12-01T17:36:50.7456735Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7730481Z The package pattern matched the following 2 root packages:
+Scan for known vulnerabilities	2026-12-01T17:36:51.7730975Z   github.com/sarapersson/confidential-playtest/internal/server
+Scan for known vulnerabilities	2026-12-01T17:36:51.7731353Z   github.com/sarapersson/confidential-playtest/cmd/server
+Scan for known vulnerabilities	2026-12-01T17:36:51.7731613Z Govulncheck scanned the following 2 modules and the go1.27.4 standard library:
+Scan for known vulnerabilities	2026-12-01T17:36:51.7731870Z   github.com/sarapersson/confidential-playtest
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732051Z   golang.org/x/text@v0.3.7
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732139Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732192Z === Symbol Results ===
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732278Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732361Z Vulnerability #1: GO-2022-1059
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732570Z     Denial of service via crafted Accept-Language header in
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732773Z     golang.org/x/text/language
+Scan for known vulnerabilities	2026-12-01T17:36:51.7732968Z   More info: https://pkg.go.dev/vuln/GO-2022-1059
+Scan for known vulnerabilities	2026-12-01T17:36:51.7733190Z   Module: golang.org/x/text
+Scan for known vulnerabilities	2026-12-01T17:36:51.7733351Z     Found in: golang.org/x/text@v0.3.7
+Scan for known vulnerabilities	2026-12-01T17:36:51.7733533Z     Fixed in: golang.org/x/text@v0.3.8
+Scan for known vulnerabilities	2026-12-01T17:36:51.7733695Z     Example traces found:
+Scan for known vulnerabilities	2026-12-01T17:36:51.7749075Z ##[error]      #1: internal/server/server.go:35:41: server.healthz calls language.ParseAcceptLanguage
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754485Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754597Z === Package Results ===
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754698Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754771Z No other vulnerabilities found.
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754868Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7754927Z === Module Results ===
+Scan for known vulnerabilities	2026-12-01T17:36:51.7755004Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7755072Z Vulnerability #1: GO-2026-6629
+Scan for known vulnerabilities	2026-12-01T17:36:51.7755329Z     Panic parsing crafted input in x/text/secure/precis in golang.org/x/text
+Scan for known vulnerabilities	2026-12-01T17:36:51.7755902Z   More info: https://pkg.go.dev/vuln/GO-2026-6629
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756092Z   Module: golang.org/x/text
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756276Z     Found in: golang.org/x/text@v0.3.7
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756453Z     Fixed in: golang.org/x/text@v0.41.0
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756554Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756621Z Vulnerability #2: GO-2026-5970
+Scan for known vulnerabilities	2026-12-01T17:36:51.7756825Z     Infinite loop on invalid input in golang.org/x/text
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757037Z   More info: https://pkg.go.dev/vuln/GO-2026-5970
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757220Z   Module: golang.org/x/text
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757380Z     Found in: golang.org/x/text@v0.3.7
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757553Z     Fixed in: golang.org/x/text@v0.39.0
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757651Z 
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757736Z Your code is affected by 1 vulnerability from 1 module.
+Scan for known vulnerabilities	2026-12-01T17:36:51.7757964Z This scan also found 0 vulnerabilities in packages you import and 2
+Scan for known vulnerabilities	2026-12-01T17:36:51.7758231Z vulnerabilities in modules you require, but your code doesn't appear to call
+Scan for known vulnerabilities	2026-12-01T17:36:51.7758450Z these vulnerabilities.
+Scan for known vulnerabilities	2026-12-01T17:36:51.8370189Z exit status 3
+Scan for known vulnerabilities	2026-12-01T17:36:51.8558053Z ##[error]Process completed with exit code 1.
+
+# Job "Build and scan the image", step "Start the image and check /healthz", from the first output to the end
+Start the image and check /healthz	2026-12-01T17:36:51.9802129Z d2c91c98eb4d9fc140efb74234296762c13a289f8cb25186abc4e8ca7a6b2dfe
+Start the image and check /healthz	2026-12-01T17:36:52.8653991Z {"status":"ok","version":"ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126"}
+Start the image and check /healthz	2026-12-01T17:36:52.8674306Z true
+Start the image and check /healthz	2026-12-01T17:36:52.8788715Z {"time":"2026-12-01T17:36:52.857285925Z","level":"INFO","msg":"listening","addr":"[::]:8080","version":"ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126"}
+Start the image and check /healthz	2026-12-01T17:36:52.8789510Z {"time":"2026-12-01T17:36:52.864282706Z","level":"INFO","msg":"request","method":"GET","path":"/healthz","status":200}
+
+# Job "Build and scan the image", step "Fail on a HIGH or CRITICAL finding": the inputs of the action, then from the Trivy command to the end of the report
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5410050Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5410380Z with:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5410650Z   image-ref: confidential-playtest:ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5410959Z   severity: HIGH,CRITICAL
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5411318Z   ignore-unfixed: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5411524Z   exit-code: 1
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5411692Z   skip-setup-trivy: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5411875Z   scan-type: image
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5412050Z   scan-ref: .
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5412206Z   vuln-type: os,library
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5412384Z   format: table
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5412676Z   cache-dir: /home/runner/work/confidential-playtest/confidential-playtest/.cache/trivy
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5413000Z   list-all-pkgs: false
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5413187Z   version: v0.70.0
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5413346Z   cache: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5415176Z   token-setup-trivy: ***
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5415356Z env:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5415603Z   IMAGE: confidential-playtest:ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:56.5415925Z ##[endgroup]
+# ...
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:58.8362421Z Running Trivy with options: trivy image confidential-playtest:ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:58.8897435Z 2026-12-01T17:36:58Z	INFO	[vuln] Vulnerability scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:58.8898337Z 2026-12-01T17:36:58Z	INFO	[secret] Secret scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:58.8899092Z 2026-12-01T17:36:58Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:58.8900067Z 2026-12-01T17:36:58Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1802259Z 2026-12-01T17:36:59Z	INFO	Detected OS	family="debian" version="13.8"
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1802912Z 2026-12-01T17:36:59Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=6
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1803326Z 2026-12-01T17:36:59Z	INFO	Number of language-specific files	num=1
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1803694Z 2026-12-01T17:36:59Z	INFO	[gobinary] Detecting vulnerabilities...
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1834119Z 2026-12-01T17:36:59Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1848888Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1849318Z Report Summary
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1849525Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1849890Z 📣 Notices:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1850028Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1850384Z ┌──────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1850875Z │                                    Target                                    │   Type   │ Vulnerabilities │ Secrets │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1851583Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1852252Z │ confidential-playtest:ceb9b0bb20d697bd68af7f0b9f7b6ad38268c126 (debian 13.8) │  debian  │        0        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1852886Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1853328Z │ server                                                                       │ gobinary │        3        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1854278Z └──────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1854587Z Legend:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1854819Z - '-': Not scanned
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1855019Z - '0': Clean (no security findings detected)
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1855180Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1855184Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1855269Z For OSS Maintainers: VEX Notice
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1855472Z --------------------------------
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1856062Z If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1856937Z VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1857610Z Learn more and start using VEX: https://trivy.dev/docs/v0.76/guide/supply-chain/vex/repo#publishing-vex-documents
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1857934Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858095Z To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858319Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858322Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858388Z server (gobinary)
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858557Z =================
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858723Z Total: 3 (HIGH: 3, CRITICAL: 0)
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1858847Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1859313Z ┌───────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1859983Z │      Library      │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                            │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1860784Z ├───────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1861602Z │ golang.org/x/text │ CVE-2022-32149 │ HIGH     │ fixed  │ v0.3.7            │ 0.3.8         │ golang: golang.org/x/text/language: ParseAcceptLanguage     │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1862327Z │                   │                │          │        │                   │               │ takes a long time to parse complex tags                     │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1862862Z │                   │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-32149                  │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1863477Z │                   ├────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1864059Z │                   │ CVE-2026-56851 │          │        │                   │ 0.41.0        │ golang.org/x/text: golang.org/x/text: Denial of Service via │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1864618Z │                   │                │          │        │                   │               │ out-of-bounds slice error in Nickname profile...            │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1865281Z │                   │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-56851                  │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1865885Z │                   ├────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1866437Z │                   │ CVE-2026-56852 │          │        │                   │ 0.39.0        │ golang.org/x/text: golang.org/x/text: Denial of Service via │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1866975Z │                   │                │          │        │                   │               │ invalid UTF-8 input                                         │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1867554Z │                   │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-56852                  │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1868161Z └───────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1868619Z   - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1868819Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1868990Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1869219Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1936173Z ##[error]Process completed with exit code 1.
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:36:59.1942606Z ##[end-action id=__aquasecurity_trivy-action_2.__run_4;outcome=failure;conclusion=failure;duration_ms=372]

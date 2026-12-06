@@ -1,0 +1,203 @@
+# gh api "repos/sarapersson/confidential-playtest/actions/runs?per_page=100", every run of the workflow CI, oldest first.
+# The columns: id, event, branch, commit, conclusion, created_at, run_attempt
+46692750731	pull_request	ci/pipeline	cdaaa1b	success	2026-12-01T16:34:09Z	1
+46698479607	pull_request	ci/pipeline	b696b86	success	2026-12-01T17:02:46Z	1
+46700420158	push	main	9969e5d	success	2026-12-01T17:12:33Z	1
+46705080780	pull_request	test/vulnerable-dependency	413e9e2	failure	2026-12-01T17:36:17Z	1
+46848638073	pull_request	feat/deploy	7d2023a	success	2026-12-02T09:12:17Z	1
+46855220792	pull_request	feat/deploy	c72feb0	success	2026-12-02T09:51:27Z	1
+46856009361	push	main	e1752d8	success	2026-12-02T09:56:05Z	2
+47041322359	schedule	main	e1752d8	success	2026-12-03T05:16:03Z	1
+47278641971	schedule	main	e1752d8	success	2026-12-04T06:05:33Z	1
+47530839025	schedule	main	e1752d8	success	2026-12-05T14:29:49Z	1
+47574857447	pull_request	docs/issue-06-evidence	551db91	success	2026-12-05T22:05:19Z	1
+47578143294	push	main	6a14ec3	success	2026-12-05T22:39:45Z	1
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46700420158
+{
+  "id": 46700420158,
+  "run_attempt": 1,
+  "event": "push",
+  "head_branch": "main",
+  "head_sha": "9969e5dca1e5900181f580a7c5383fee03a78e87",
+  "status": "completed",
+  "conclusion": "success",
+  "run_started_at": "2026-12-01T17:12:33Z",
+  "updated_at": "2026-12-01T17:13:42Z",
+  "html_url": "https://github.com/sarapersson/confidential-playtest/actions/runs/46700420158"
+}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/46700420158/jobs
+[
+  {
+    "name": "Build and scan the image",
+    "conclusion": "success",
+    "started_at": "2026-12-01T17:12:36Z",
+    "completed_at": "2026-12-01T17:13:28Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Start the image and check /healthz",
+        "conclusion": "success"
+      },
+      {
+        "name": "List every finding in the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Fail on a HIGH or CRITICAL finding",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Fail on a HIGH or CRITICAL finding",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post List every finding in the image",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "name": "Test and scan the code",
+    "conclusion": "success",
+    "started_at": "2026-12-01T17:12:36Z",
+    "completed_at": "2026-12-01T17:13:42Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Go",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check formatting",
+        "conclusion": "success"
+      },
+      {
+        "name": "Vet",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check for outdated idioms",
+        "conclusion": "success"
+      },
+      {
+        "name": "Scan for known vulnerabilities",
+        "conclusion": "success"
+      },
+      {
+        "name": "Lint",
+        "conclusion": "success"
+      },
+      {
+        "name": "Test",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Lint",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Set up Go",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Check out the code",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  }
+]
+
+# gh api "repos/sarapersson/confidential-playtest/pulls?state=all", every pull request: number, branch, created, merged, title
+2	docs/issue-01-evidence	2026-11-24T09:43:11Z	2026-11-24T10:17:29Z	docs: add repository protection evidence and Definition of Done
+11	feat/service-and-image	2026-11-30T23:05:16Z	2026-11-30T23:29:14Z	feat: add the Go service and its container image
+12	docs/issue-04-evidence	2026-12-01T00:46:49Z	2026-12-01T01:02:16Z	docs: add evidence for the service and its container image
+13	ci/pipeline	2026-12-01T16:34:05Z	2026-12-01T17:12:30Z	ci: add the pipeline that tests and scans every change
+14	test/vulnerable-dependency	2026-12-01T17:36:12Z	not merged	test: add a vulnerable dependency to prove the gate (do not merge)
+15	feat/deploy	2026-12-02T09:12:13Z	2026-12-02T09:56:01Z	feat: deploy the service to AWS from the pipeline
+16	docs/issue-06-evidence	2026-12-05T22:05:16Z	2026-12-05T22:39:43Z	docs: add evidence for the deployment to AWS
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47041322359, a scheduled run
+{
+  "id": 47041322359,
+  "run_attempt": 1,
+  "event": "schedule",
+  "head_branch": "main",
+  "head_sha": "e1752d8b9446690ad102885b7c7dea9790946e82",
+  "conclusion": "success",
+  "created_at": "2026-12-03T05:16:03Z",
+  "run_started_at": "2026-12-03T05:16:03Z",
+  "updated_at": "2026-12-03T05:17:09Z"
+}
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47041322359/jobs
+{"name":"Build and scan the image","conclusion":"success"}
+{"name":"Check the Terraform code","conclusion":"success"}
+{"name":"Test and scan the code","conclusion":"success"}
+{"name":"Deploy to AWS","conclusion":"skipped"}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47278641971, a scheduled run
+{
+  "id": 47278641971,
+  "run_attempt": 1,
+  "event": "schedule",
+  "head_branch": "main",
+  "head_sha": "e1752d8b9446690ad102885b7c7dea9790946e82",
+  "conclusion": "success",
+  "created_at": "2026-12-04T06:05:33Z",
+  "run_started_at": "2026-12-04T06:05:33Z",
+  "updated_at": "2026-12-04T06:06:38Z"
+}
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47278641971/jobs
+{"name":"Build and scan the image","conclusion":"success"}
+{"name":"Test and scan the code","conclusion":"success"}
+{"name":"Check the Terraform code","conclusion":"success"}
+{"name":"Deploy to AWS","conclusion":"skipped"}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47530839025, a scheduled run
+{
+  "id": 47530839025,
+  "run_attempt": 1,
+  "event": "schedule",
+  "head_branch": "main",
+  "head_sha": "e1752d8b9446690ad102885b7c7dea9790946e82",
+  "conclusion": "success",
+  "created_at": "2026-12-05T14:29:49Z",
+  "run_started_at": "2026-12-05T14:29:49Z",
+  "updated_at": "2026-12-05T14:31:00Z"
+}
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47530839025/jobs
+{"name":"Check the Terraform code","conclusion":"success"}
+{"name":"Test and scan the code","conclusion":"success"}
+{"name":"Build and scan the image","conclusion":"success"}
+{"name":"Deploy to AWS","conclusion":"skipped"}
