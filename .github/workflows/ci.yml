@@ -202,11 +202,12 @@ jobs:
           exit-code: "1"
           skip-setup-trivy: true
 
-  # Deploys the image that the image job built and scanned in this run. It runs
-  # for a push to main when the repository variable DEPLOY_ENABLED is "true",
-  # and it is the only job that can log in to AWS. The "production" environment
-  # accepts only the main branch, and the role in AWS trusts only that
-  # environment.
+  # Deploys the image that the image job built and scanned in this run. If an
+  # earlier attempt of the run has pushed its image, that image is deployed
+  # instead. The job runs for a push to main when the repository variable
+  # DEPLOY_ENABLED is "true", and it is the only job that can log in to AWS.
+  # The "production" environment accepts only the main branch, and the role in
+  # AWS trusts only that environment.
   deploy:
     name: Deploy to AWS
     needs: [test, image, terraform]
@@ -264,18 +265,27 @@ jobs:
         uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
 
       # A tag in the repository cannot be overwritten, so a run that is started
-      # again for the same commit keeps the image that is already there.
+      # again for the same commit keeps the image that is already there. The
+      # step asks ECR whether the tag exists, and stops unless the answer is a
+      # clear yes or no.
       - name: Push the image
         id: push
         env:
           REGISTRY: ${{ steps.ecr.outputs.registry }}
         run: |
           remote="$REGISTRY/$SERVICE:$GITHUB_SHA"
-          if docker manifest inspect "$remote" > /dev/null 2>&1; then
+          answer=$(aws ecr batch-get-image --repository-name "$SERVICE" \
+            --image-ids "imageTag=$GITHUB_SHA" \
+            --query '[length(images), failures[0].failureCode]' --output text)
+          read -r found failure <<< "$answer"
+          if [ "$found" = "1" ]; then
             echo "The tag $GITHUB_SHA is already in the repository. Nothing is pushed."
-          else
+          elif [ "$failure" = "ImageNotFound" ]; then
             docker tag "$IMAGE" "$remote"
             docker push "$remote"
+          else
+            echo "::error::ECR did not say whether the tag $GITHUB_SHA exists: $answer"
+            exit 1
           fi
           echo "image=$remote" >> "$GITHUB_OUTPUT"
 
