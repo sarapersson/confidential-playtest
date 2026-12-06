@@ -15,8 +15,7 @@ CI/CD with security gates, cloud deployment, logging and monitoring, and inciden
 Under construction. The repository is built step by step, and this README grows with it.
 
 So far it holds a small Go service with a health check, packaged in a container image, a pipeline that
-tests and scans every change, and the Terraform code and the job that deploy the service to AWS. The
-deployment is not described here yet.
+tests and scans every change, and the Terraform code and the job that deploy the service to AWS.
 
 ## Run and verify locally
 
@@ -99,6 +98,14 @@ The three jobs that test and scan can only read the repository and have no secre
 access to the repository. It runs in the `production` environment, which accepts only the `main` branch,
 and logs in to AWS with a token that GitHub issues to the job, so no AWS key is stored. Every action is
 pinned to a commit, and the tools the workflow downloads are pinned to a version.
+
+## Deployment
+
+A merge to `main` deploys the service to AWS. While it is deployed, it answers at
+<https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz> with the commit it is built
+from. [`docs/deployment.md`](docs/deployment.md) describes what runs where, how configuration and secrets
+are supplied, how the deployment is set up, verified, rolled back and torn down, and what has not been
+tested.
 
 ## Use of AI
 

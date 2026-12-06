@@ -19,8 +19,8 @@ added and the run was started again. The second attempt ran all four jobs and de
 
 The rows follow the order of the criteria in
 [issue #6](https://github.com/sarapersson/confidential-playtest/issues/6) and cover the first eleven,
-followed by the line under Done. The last three criteria are about the documentation, which is not written
-yet. What has not been tested is listed at the end.
+followed by the line under Done. The last three criteria are about the documentation, which is in
+[`docs/deployment.md`](../../deployment.md). What these files do not cover is listed at the end.
 
 | Criterion | Result | Files |
 | --- | --- | --- |
