@@ -29,5 +29,7 @@ request against this list before merging and note the result under Verification.
 - The pull request title follows Conventional Commits, since it becomes the commit subject on `main`.
 - The pull request description has Summary, Changes and Verification, and links its issue with `Closes #N`.
   The issue stays open after the merge and is closed by hand once the change is verified.
+  A pull request that does part of an issue links it the same way and says under Verification what
+  remains.
 - All commits are signed.
 - Evidence for the change is added to `docs/evidence/` or linked from the pull request.
