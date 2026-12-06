@@ -11,13 +11,13 @@ created, so a service that is deleted and created again may get another one.
 
 This document describes what runs where, how configuration and secrets are supplied, how the deployment is
 set up from an empty account, how a deploy is verified and rolled back, and how it is torn down. The last
-section lists what had not been tested when this was written, on 2026-12-06. The evidence for the first
-deployment is in [`docs/evidence/issue-06`](evidence/issue-06/).
+section lists what had not been tested when this was written, on 2026-12-06. The evidence is in
+[`docs/evidence/issue-06`](evidence/issue-06/).
 
 ## What runs where
 
 **The region.** `eu-north-1` (Stockholm) is an EU region where Express Mode is available, and it is the
-only region the AWS account is allowed to use.
+only region where the AWS account is allowed to use ECS.
 
 **Why Express Mode.** Express Mode is ECS on Fargate with the surrounding parts created for you: a load
 balancer with an HTTPS listener and a certificate, security groups, scaling and an HTTPS address, without a

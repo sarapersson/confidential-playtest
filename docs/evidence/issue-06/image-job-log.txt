@@ -7,7 +7,7 @@ Build the image	2026-12-02T10:04:19.9881183Z #15 naming to docker.io/library/con
 Start the image and check /healthz	2026-12-02T10:04:20.4953967Z {"status":"ok","version":"e1752d8b9446690ad102885b7c7dea9790946e82"}
 Start the image and check /healthz	2026-12-02T10:04:20.4974361Z true
 
-# Step "Fail on a HIGH or CRITICAL finding": the inputs, and from the Trivy command to the end of the report
+# Step "Fail on a HIGH or CRITICAL finding": the inputs set in the workflow, and from the Trivy command to the end of the report
 Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971159Z   image-ref: confidential-playtest:e1752d8b9446690ad102885b7c7dea9790946e82
 Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971448Z   severity: HIGH,CRITICAL
 Fail on a HIGH or CRITICAL finding	2026-12-02T10:04:27.9971636Z   ignore-unfixed: true

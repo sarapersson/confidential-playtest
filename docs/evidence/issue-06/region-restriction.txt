@@ -1,0 +1,26 @@
+# The regions where the account can use ECS, read from AWS on 2026-12-06 19:07 UTC.
+# One read-only call to ECS in every region that is enabled for the account. An error message from AWS names
+# the caller with the account ID, so each answer is reduced to allowed or denied, with the reason AWS gives.
+
+# aws ec2 describe-regions --region eu-north-1 --query "length(Regions)"
+17
+# exit code 0
+
+# for each region: aws ecs list-clusters --region <region> --query "length(clusterArns)"
+ap-northeast-1   denied, "explicit deny in a service control policy"
+ap-northeast-2   denied, "explicit deny in a service control policy"
+ap-northeast-3   denied, "explicit deny in a service control policy"
+ap-south-1       denied, "explicit deny in a service control policy"
+ap-southeast-1   denied, "explicit deny in a service control policy"
+ap-southeast-2   denied, "explicit deny in a service control policy"
+ca-central-1     denied, "explicit deny in a service control policy"
+eu-central-1     denied, "explicit deny in a service control policy"
+eu-north-1       allowed, 1 cluster(s)
+eu-west-1        denied, "explicit deny in a service control policy"
+eu-west-2        denied, "explicit deny in a service control policy"
+eu-west-3        denied, "explicit deny in a service control policy"
+sa-east-1        denied, "explicit deny in a service control policy"
+us-east-1        denied, "explicit deny in a service control policy"
+us-east-2        denied, "explicit deny in a service control policy"
+us-west-1        denied, "explicit deny in a service control policy"
+us-west-2        denied, "explicit deny in a service control policy"

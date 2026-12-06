@@ -1,0 +1,7 @@
+# The image of the first deployment in ECR, read from AWS on 2026-12-06 19:41 UTC: the digest of its manifest and the
+# image ID that the manifest points to. image-job-log.txt shows the image ID and deploy-job-log.txt the digest.
+
+# aws ecr batch-get-image --repository-name confidential-playtest --image-ids imageTag=e1752d8b9446690ad102885b7c7dea9790946e82 --query 'images[0].[imageId.imageDigest, imageManifest]' --output json | jq -r '"manifest digest: " + .[0], "image ID (config.digest in the manifest): " + (.[1]|fromjson|.config.digest)'
+manifest digest: sha256:22296e6442e90e5e76218f0488cc3c2ed9ce299dd51d1d31a3d3e995ca75b3b3
+image ID (config.digest in the manifest): sha256:68b298eefd82274e239997f35869efda5ca713ad7bf3daa1980b6c5db44b133d
+# exit code 0
