@@ -1,0 +1,149 @@
+# Settings read from the AWS account on 2026-12-06 19:41 UTC, behind docs/deployment.md.
+# XXXXXXXXXXXX stands for the account ID. The IDs of network resources are replaced by names in angle brackets.
+
+# aws ecs describe-services --cluster default --services confidential-playtest --query "services[0].deploymentConfiguration.{strategy: strategy, canaryConfiguration: canaryConfiguration, bakeTimeInMinutes: bakeTimeInMinutes, deploymentCircuitBreaker: deploymentCircuitBreaker, alarms: alarms}"
+{
+    "strategy": "CANARY",
+    "canaryConfiguration": {
+        "canaryPercent": 5.0,
+        "canaryBakeTimeInMinutes": 3
+    },
+    "bakeTimeInMinutes": 3,
+    "deploymentCircuitBreaker": {
+        "enable": true,
+        "rollback": true,
+        "resetOnHealthyTask": true,
+        "thresholdConfiguration": {
+            "type": "BOUNDED_PERCENT",
+            "value": 50
+        }
+    },
+    "alarms": {
+        "alarmNames": [
+            "default/confidential-playtest/RollbackAlarm"
+        ],
+        "rollback": true,
+        "enable": true
+    }
+}
+# exit code 0
+
+# aws cloudwatch describe-alarms --alarm-names default/confidential-playtest/RollbackAlarm --query "MetricAlarms[0].{comparison: ComparisonOperator, threshold: Threshold, evaluationPeriods: EvaluationPeriods, datapointsToAlarm: DatapointsToAlarm, expressions: Metrics[?Expression].{id: Id, expression: Expression}, periods: Metrics[?MetricStat].MetricStat.Period}"
+{
+    "comparison": "GreaterThanThreshold",
+    "threshold": 1.0,
+    "evaluationPeriods": 3,
+    "datapointsToAlarm": 2,
+    "expressions": [
+        {
+            "id": "em0",
+            "expression": "100 * (IF(m0_4xx < 5, 0, m0_4xx) + m0_5xx) / FILL(m0_total, 1)"
+        },
+        {
+            "id": "em1",
+            "expression": "100 * (IF(m1_4xx < 5, 0, m1_4xx) + m1_5xx) / FILL(m1_total, 1)"
+        },
+        {
+            "id": "e",
+            "expression": "MAX([em0, em1])"
+        }
+    ],
+    "periods": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+    ]
+}
+# exit code 0
+
+# aws ecs describe-task-definition --task-definition <the task definition of the running task> --query "taskDefinition.{family: family, revision: revision, cpu: cpu, memory: memory, networkMode: networkMode, taskRoleArn: taskRoleArn, container: containerDefinitions[0].{name: name, image: image, user: user, readonlyRootFilesystem: readonlyRootFilesystem, privileged: privileged, linuxParameters: linuxParameters, environment: environment, secrets: secrets, portMappings: portMappings[].containerPort, logDriver: logConfiguration.logDriver, logGroup: logConfiguration.options.\"awslogs-group\"}}"
+{
+    "family": "default-confidential-playtest",
+    "revision": 6,
+    "cpu": "256",
+    "memory": "512",
+    "networkMode": "awsvpc",
+    "taskRoleArn": null,
+    "container": {
+        "name": "Main",
+        "image": "XXXXXXXXXXXX.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest:9544758c309630deea353b55e157f1d65ed1fb75",
+        "user": null,
+        "readonlyRootFilesystem": null,
+        "privileged": null,
+        "linuxParameters": null,
+        "environment": [],
+        "secrets": [],
+        "portMappings": [
+            8080
+        ],
+        "logDriver": "awslogs",
+        "logGroup": "/ecs/confidential-playtest"
+    }
+}
+# exit code 0
+
+# aws ec2 describe-network-interfaces --network-interface-ids <the network interface of the running task> --query 'NetworkInterfaces[0].{hasPublicIp: Association.PublicIp != `null`, securityGroups: length(Groups)}'
+{
+    "hasPublicIp": true,
+    "securityGroups": 1
+}
+# exit code 0
+
+# aws ec2 describe-subnets --subnet-ids <the subnet of the running task> --query "Subnets[0].{defaultForAz: DefaultForAz, mapPublicIpOnLaunch: MapPublicIpOnLaunch}"
+{
+    "defaultForAz": true,
+    "mapPublicIpOnLaunch": true
+}
+# exit code 0
+
+# aws ec2 describe-vpcs --vpc-ids <the VPC of that subnet> --query "Vpcs[0].IsDefault"
+true
+# exit code 0
+
+# In the answer to the next command, igw- means an internet gateway.
+# aws ec2 describe-route-tables --filters Name=vpc-id,Values=<that VPC> --query 'RouteTables[].Routes[?DestinationCidrBlock==`0.0.0.0/0`].GatewayId[]'
+[
+    "igw-<id>"
+]
+# exit code 0
+
+# aws ec2 describe-security-groups --group-ids <the security group of the task> --query "SecurityGroups[0].IpPermissions[].{protocol: IpProtocol, fromPort: FromPort, toPort: ToPort, fromAddresses: IpRanges[].CidrIp, fromSecurityGroups: UserIdGroupPairs[].GroupId}"
+[
+    {
+        "protocol": "tcp",
+        "fromPort": 8080,
+        "toPort": 8080,
+        "fromAddresses": [],
+        "fromSecurityGroups": [
+            "<the security group of the load balancer>"
+        ]
+    }
+]
+# exit code 0
+
+# aws ec2 describe-security-groups --group-ids <the security group of the load balancer> --query "SecurityGroups[0].IpPermissions[].{protocol: IpProtocol, fromPort: FromPort, toPort: ToPort, fromAddresses: IpRanges[].CidrIp, fromSecurityGroups: UserIdGroupPairs[].GroupId}"
+[
+    {
+        "protocol": "tcp",
+        "fromPort": 80,
+        "toPort": 80,
+        "fromAddresses": [
+            "0.0.0.0/0"
+        ],
+        "fromSecurityGroups": []
+    },
+    {
+        "protocol": "tcp",
+        "fromPort": 443,
+        "toPort": 443,
+        "fromAddresses": [
+            "0.0.0.0/0"
+        ],
+        "fromSecurityGroups": []
+    }
+]
+# exit code 0
+

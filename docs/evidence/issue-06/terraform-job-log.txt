@@ -112,7 +112,7 @@ List every finding in the Terraform code	2026-12-02T10:04:37.1850650Z ───�
 List every finding in the Terraform code	2026-12-02T10:04:37.1850776Z 
 List every finding in the Terraform code	2026-12-02T10:04:37.1850779Z 
 
-# Step "Fail on a HIGH or CRITICAL finding in the Terraform code": the inputs, and from the Trivy command to the end of the report
+# Step "Fail on a HIGH or CRITICAL finding in the Terraform code": the inputs set in the workflow, and from the Trivy command to the end of the report
 Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246049Z   scan-type: config
 Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246304Z   scan-ref: infra
 Fail on a HIGH or CRITICAL finding in the Terraform code	2026-12-02T10:04:37.2246481Z   severity: HIGH,CRITICAL

@@ -1,0 +1,108 @@
+# The updates of the running service by a merge, read from GitHub on 2026-12-06 19:40 UTC.
+# Each run is the first attempt of the run for the push to main when the pull request was merged.
+
+# gh api repos/sarapersson/confidential-playtest/pulls/16 --jq '{number, title, merged_at, merge_commit_sha}'
+{"merge_commit_sha":"6a14ec3aac1ea9f791bfd545da9cc9c13101675e","merged_at":"2026-12-05T22:39:43Z","number":16,"title":"docs: add evidence for the deployment to AWS"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47578143294/attempts/1 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"6a14ec3aac1ea9f791bfd545da9cc9c13101675e","run_attempt":1,"run_started_at":"2026-12-05T22:39:45Z","updated_at":"2026-12-05T22:49:30Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47578143294/attempts/1/jobs --jq '.jobs[]|[.name, .conclusion, .started_at, .completed_at]|@tsv'
+Test and scan the code	success	2026-12-05T22:39:48Z	2026-12-05T22:40:14Z
+Check the Terraform code	success	2026-12-05T22:39:47Z	2026-12-05T22:40:26Z
+Build and scan the image	success	2026-12-05T22:39:48Z	2026-12-05T22:40:37Z
+Deploy to AWS	success	2026-12-05T22:40:41Z	2026-12-05T22:49:29Z
+# exit code 0
+
+# gh run view 47578143294 --attempt 1 --job <the deploy job> --log: only the lines that say what the deploy action does, how the deployment ended and what the service answered
+2026-12-05T22:41:10.2257832Z Will UPDATE existing service
+2026-12-05T22:49:25.2496496Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/WfDatBHryi8zUS1brYsAQ status: SUCCESSFUL. Will re-poll in 15 seconds...
+2026-12-05T22:49:25.2497537Z Deployment completed successfully
+2026-12-05T22:49:25.8424397Z {"status":"ok","version":"6a14ec3aac1ea9f791bfd545da9cc9c13101675e"}
+
+# gh api repos/sarapersson/confidential-playtest/pulls/17 --jq '{number, title, merged_at, merge_commit_sha}'
+{"merge_commit_sha":"0b41156ad2f4081a38ba3496c74d933469bf40bf","merged_at":"2026-12-06T13:46:22Z","number":17,"title":"docs: add evidence for the pipeline"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47656924839/attempts/1 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"0b41156ad2f4081a38ba3496c74d933469bf40bf","run_attempt":1,"run_started_at":"2026-12-06T13:46:25Z","updated_at":"2026-12-06T13:56:05Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47656924839/attempts/1/jobs --jq '.jobs[]|[.name, .conclusion, .started_at, .completed_at]|@tsv'
+Build and scan the image	success	2026-12-06T13:46:28Z	2026-12-06T13:47:28Z
+Test and scan the code	success	2026-12-06T13:46:27Z	2026-12-06T13:46:49Z
+Check the Terraform code	success	2026-12-06T13:46:28Z	2026-12-06T13:47:22Z
+Deploy to AWS	success	2026-12-06T13:47:31Z	2026-12-06T13:56:04Z
+# exit code 0
+
+# gh run view 47656924839 --attempt 1 --job <the deploy job> --log: only the lines that say what the deploy action does, how the deployment ended and what the service answered
+2026-12-06T13:47:53.0265518Z Will UPDATE existing service
+2026-12-06T13:56:01.9291776Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/SlZuuUWh6XXLZjoneJcp7 status: SUCCESSFUL. Will re-poll in 15 seconds...
+2026-12-06T13:56:01.9293332Z Deployment completed successfully
+2026-12-06T13:56:02.3723221Z {"status":"ok","version":"0b41156ad2f4081a38ba3496c74d933469bf40bf"}
+
+# gh api repos/sarapersson/confidential-playtest/pulls/19 --jq '{number, title, merged_at, merge_commit_sha}'
+{"merge_commit_sha":"ccee278fd54b1de7fae991618b8fe6611b348166","merged_at":"2026-12-06T15:39:26Z","number":19,"title":"fix: ask ECR whether the image tag exists before pushing"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/1 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"ccee278fd54b1de7fae991618b8fe6611b348166","run_attempt":1,"run_started_at":"2026-12-06T15:39:28Z","updated_at":"2026-12-06T15:50:06Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/1/jobs --jq '.jobs[]|[.name, .conclusion, .started_at, .completed_at]|@tsv'
+Test and scan the code	success	2026-12-06T15:39:31Z	2026-12-06T15:39:50Z
+Check the Terraform code	success	2026-12-06T15:39:31Z	2026-12-06T15:40:54Z
+Build and scan the image	success	2026-12-06T15:39:32Z	2026-12-06T15:40:26Z
+Deploy to AWS	success	2026-12-06T15:40:58Z	2026-12-06T15:50:05Z
+# exit code 0
+
+# gh run view 47668252671 --attempt 1 --job <the deploy job> --log: only the lines that say what the deploy action does, how the deployment ended and what the service answered
+2026-12-06T15:41:30.4082857Z Will UPDATE existing service
+2026-12-06T15:50:01.3548970Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/meJVuowjnvzZGmsmb-qsL status: SUCCESSFUL. Will re-poll in 15 seconds...
+2026-12-06T15:50:01.3549773Z Deployment completed successfully
+2026-12-06T15:50:01.9420415Z {"status":"ok","version":"ccee278fd54b1de7fae991618b8fe6611b348166"}
+
+# gh api repos/sarapersson/confidential-playtest/pulls/20 --jq '{number, title, merged_at, merge_commit_sha}'
+{"merge_commit_sha":"9544758c309630deea353b55e157f1d65ed1fb75","merged_at":"2026-12-06T17:00:16Z","number":20,"title":"docs: describe the deployment"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47676429143/attempts/1 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"9544758c309630deea353b55e157f1d65ed1fb75","run_attempt":1,"run_started_at":"2026-12-06T17:00:18Z","updated_at":"2026-12-06T17:10:34Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47676429143/attempts/1/jobs --jq '.jobs[]|[.name, .conclusion, .started_at, .completed_at]|@tsv'
+Test and scan the code	success	2026-12-06T17:00:21Z	2026-12-06T17:00:49Z
+Check the Terraform code	success	2026-12-06T17:00:21Z	2026-12-06T17:01:12Z
+Build and scan the image	success	2026-12-06T17:00:21Z	2026-12-06T17:01:20Z
+Deploy to AWS	success	2026-12-06T17:01:23Z	2026-12-06T17:10:33Z
+# exit code 0
+
+# gh run view 47676429143 --attempt 1 --job <the deploy job> --log: only the lines that say what the deploy action does, how the deployment ended and what the service answered
+2026-12-06T17:01:48.6091782Z Will UPDATE existing service
+2026-12-06T17:10:30.5836314Z Deployment arn:aws:ecs:eu-north-1:***:service-deployment/default/confidential-playtest/j3gOsyqUBsXtD2lfj7AkF status: SUCCESSFUL. Will re-poll in 15 seconds...
+2026-12-06T17:10:30.5837439Z Deployment completed successfully
+2026-12-06T17:10:31.0263654Z {"status":"ok","version":"9544758c309630deea353b55e157f1d65ed1fb75"}
+
+# gh api 'repos/sarapersson/confidential-playtest/deployments?environment=production&per_page=30' --jq '.[]|[.id, .sha, .created_at]|@tsv'
+8329386352	9544758c309630deea353b55e157f1d65ed1fb75	2026-12-06T17:01:21Z
+8328512095	ccee278fd54b1de7fae991618b8fe6611b348166	2026-12-06T15:53:52Z
+8328346247	ccee278fd54b1de7fae991618b8fe6611b348166	2026-12-06T15:40:54Z
+8327915534	a62fa466010d4b902923469490117915aad71eee	2026-12-06T15:09:19Z
+8327577556	0b41156ad2f4081a38ba3496c74d933469bf40bf	2026-12-06T14:42:41Z
+8327546670	6a14ec3aac1ea9f791bfd545da9cc9c13101675e	2026-12-06T14:40:17Z
+8326873001	0b41156ad2f4081a38ba3496c74d933469bf40bf	2026-12-06T13:47:29Z
+8316980830	6a14ec3aac1ea9f791bfd545da9cc9c13101675e	2026-12-05T22:40:38Z
+8222661693	e1752d8b9446690ad102885b7c7dea9790946e82	2026-12-02T10:04:47Z
+# exit code 0
+
+# curl --silent --show-error --max-time 10 --write-out '\nHTTP %{http_code}\n' https://co-e2cc7e9e91e045bdab77818c71861b63.ecs.eu-north-1.on.aws/healthz
+{"status":"ok","version":"9544758c309630deea353b55e157f1d65ed1fb75"}
+HTTP 200
+# exit code 0
+
+# git ls-remote https://github.com/sarapersson/confidential-playtest refs/heads/main
+9544758c309630deea353b55e157f1d65ed1fb75	refs/heads/main
+# exit code 0
+

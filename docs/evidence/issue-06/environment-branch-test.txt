@@ -1,0 +1,64 @@
+# A job in a pull request asks for the production environment, read from GitHub on 2026-12-06 19:41 UTC.
+# Pull request 18 added one job to the workflow and was closed without a merge.
+
+# gh api repos/sarapersson/confidential-playtest/pulls/18 --jq '{number, title, state, merged, created_at, closed_at, head_sha: .head.sha}'
+{"closed_at":"2026-12-06T15:11:17Z","created_at":"2026-12-06T15:09:15Z","head_sha":"a62fa466010d4b902923469490117915aad71eee","merged":false,"number":18,"state":"closed","title":"test: ask for the production environment from another branch (do not merge)"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/pulls/18/files --jq '.[]|.filename, .patch'
+.github/workflows/ci.yml
+@@ -331,3 +331,18 @@ jobs:
+ 
+           echo "The service did not answer with commit $GITHUB_SHA."
+           exit 1
++
++  # Test only, never merged. Asks for the "production" environment from a pull
++  # request, which is not the main branch. The environment is expected to
++  # refuse the job before it starts. The job has no access to AWS: it asks for
++  # no token and uses no secret.
++  environment-test:
++    name: Ask for the production environment from another branch
++    if: github.event_name == 'pull_request'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    environment:
++      name: production
++    steps:
++      - name: Say that the job started
++        run: echo "The job started, so the environment accepted this branch."
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47665155605 --jq '{event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"failure","event":"pull_request","head_sha":"a62fa466010d4b902923469490117915aad71eee","run_started_at":"2026-12-06T15:09:19Z","updated_at":"2026-12-06T15:10:14Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47665155605/jobs --jq '.jobs[]|[.name, .conclusion, .started_at, .completed_at, "steps: \(.steps|length)", "runner: \(.runner_name // "none")"]|@tsv'
+Check the Terraform code	success	2026-12-06T15:09:22Z	2026-12-06T15:10:14Z	steps: 11	runner: GitHub Actions 1000001408
+Ask for the production environment from another branch	failure	2026-12-06T15:09:19Z	2026-12-06T15:09:21Z	steps: 0	runner: 
+Build and scan the image	success	2026-12-06T15:09:21Z	2026-12-06T15:10:04Z	steps: 12	runner: GitHub Actions 1000001406
+Test and scan the code	success	2026-12-06T15:09:22Z	2026-12-06T15:09:47Z	steps: 13	runner: GitHub Actions 1000001407
+Deploy to AWS	skipped	2026-12-06T15:10:14Z	2026-12-06T15:10:14Z	steps: 0	runner: none
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/check-runs/<the job that asked for the environment>/annotations --jq '.[]|.message'
+Branch "refs/pull/18/merge" is not allowed to deploy to production due to environment protection rules.
+The deployment was rejected or didn't satisfy other protection rules.
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/deployments/8327915534 --jq '{id, sha, ref, environment, created_at}'
+{"created_at":"2026-12-06T15:09:19Z","environment":"production","id":8327915534,"ref":"test/environment-branch-rule","sha":"a62fa466010d4b902923469490117915aad71eee"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/deployments/8327915534/statuses --jq '.[]|[.state, .created_at, .description]|@tsv'
+failure	2026-12-06T15:09:27Z	
+waiting	2026-12-06T15:09:20Z	
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/environments/production --jq '{name, can_admins_bypass, deployment_branch_policy}'
+{"can_admins_bypass":true,"deployment_branch_policy":{"custom_branch_policies":true,"protected_branches":false},"name":"production"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/environments/production/deployment-branch-policies --jq '.branch_policies[]|{name, type}'
+{"name":"main","type":"branch"}
+# exit code 0
+

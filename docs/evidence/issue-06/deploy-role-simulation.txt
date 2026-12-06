@@ -4,6 +4,8 @@
 #   [ContextKeyName=iam:PassedToService,ContextKeyValues=<service>,ContextKeyType=string]
 #   --query "EvaluationResults[0].EvalDecision"
 # One call per line. Columns: decision, action, resource.
+# aws:RequestedRegion is passed because the simulator also applies the region restriction of the organization,
+# which denies every action when no region is given. The policy of the role has no condition on the region.
 
 # Actions that the policy is meant to allow
 allowed        ecr:GetAuthorizationToken            *

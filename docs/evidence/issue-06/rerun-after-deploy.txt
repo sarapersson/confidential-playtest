@@ -1,0 +1,146 @@
+# A run that is started again after it has deployed, read from GitHub and AWS CloudTrail on 2026-12-06 19:41 UTC.
+# In the log excerpts, *** is GitHub's own masking, and the lines of docker about single layers are left out.
+
+# --- Before pull request 19: the step fails ---
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47578143294/attempts/2 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"failure","event":"push","head_sha":"6a14ec3aac1ea9f791bfd545da9cc9c13101675e","run_attempt":2,"run_started_at":"2026-12-06T14:39:12Z","updated_at":"2026-12-06T14:40:49Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47578143294/attempts/2/jobs --jq '.jobs[]|select(.name=="Deploy to AWS")|.steps[]|[.name, .conclusion]|@tsv'
+Set up job	success
+Check that the role is configured	success
+Download the image	success
+Load the image	success
+Log in to AWS	success
+Log in to ECR	success
+Push the image	failure
+Deploy the service	skipped
+Check /healthz on the deployed service	skipped
+Post Log in to ECR	success
+Post Log in to AWS	success
+Complete job	success
+# exit code 0
+
+# gh run view 47578143294 --attempt 2 --job <the deploy job> --log: the output of the step "Push the image" after the echoed script, without the lines about single layers
+2026-12-06T14:40:35.9628619Z The push refers to repository [***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest]
+2026-12-06T14:40:47.5443673Z tag invalid: The image tag '6a14ec3aac1ea9f791bfd545da9cc9c13101675e' already exists in the 'confidential-playtest' repository and cannot be overwritten because the tag is immutable.
+2026-12-06T14:40:47.5471216Z ##[error]Process completed with exit code 1.
+
+# aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=ecr.amazonaws.com --start-time 2026-12-06T14:40:27Z --end-time 2026-12-06T14:41:02Z --query 'Events[].CloudTrailEvent' --output json | jq -r '.[]|fromjson|select(.userIdentity.sessionContext.sessionIssuer.userName=="confidential-playtest-deploy")|[.eventName, (.errorCode // "ok")]|@tsv' | sort | uniq -c
+# The calls made by the role confidential-playtest-deploy. The columns are count, event and outcome.
+     22 BatchCheckLayerAvailability	ok
+      2 BatchGetImage	ok
+     13 CompleteLayerUpload	LayerAlreadyExistsException
+      2 CompleteLayerUpload	ok
+      1 GetAuthorizationToken	ok
+      1 GetDownloadUrlForLayer	AccessDenied
+     15 InitiateLayerUpload	ok
+      1 PutImage	ImageTagAlreadyExistsException
+     15 UploadLayerPart	ok
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47656924839/attempts/3 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"failure","event":"push","head_sha":"0b41156ad2f4081a38ba3496c74d933469bf40bf","run_attempt":3,"run_started_at":"2026-12-06T14:41:44Z","updated_at":"2026-12-06T14:43:23Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47656924839/attempts/3/jobs --jq '.jobs[]|select(.name=="Deploy to AWS")|.steps[]|[.name, .conclusion]|@tsv'
+Set up job	success
+Check that the role is configured	success
+Download the image	success
+Load the image	success
+Log in to AWS	success
+Log in to ECR	success
+Push the image	failure
+Deploy the service	skipped
+Check /healthz on the deployed service	skipped
+Post Log in to ECR	success
+Post Log in to AWS	success
+Complete job	success
+# exit code 0
+
+# gh run view 47656924839 --attempt 3 --job <the deploy job> --log: the output of the step "Push the image" after the echoed script, without the lines about single layers
+2026-12-06T14:43:04.8101239Z The push refers to repository [***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest]
+2026-12-06T14:43:20.1249889Z tag invalid: The image tag '0b41156ad2f4081a38ba3496c74d933469bf40bf' already exists in the 'confidential-playtest' repository and cannot be overwritten because the tag is immutable.
+2026-12-06T14:43:20.1271539Z ##[error]Process completed with exit code 1.
+
+# aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=ecr.amazonaws.com --start-time 2026-12-06T14:42:54Z --end-time 2026-12-06T14:43:35Z --query 'Events[].CloudTrailEvent' --output json | jq -r '.[]|fromjson|select(.userIdentity.sessionContext.sessionIssuer.userName=="confidential-playtest-deploy")|[.eventName, (.errorCode // "ok")]|@tsv' | sort | uniq -c
+# The calls made by the role confidential-playtest-deploy. The columns are count, event and outcome.
+     22 BatchCheckLayerAvailability	ok
+      2 BatchGetImage	ok
+     13 CompleteLayerUpload	LayerAlreadyExistsException
+      2 CompleteLayerUpload	ok
+      1 GetAuthorizationToken	ok
+      1 GetDownloadUrlForLayer	AccessDenied
+     15 InitiateLayerUpload	ok
+      1 PutImage	ImageTagAlreadyExistsException
+     15 UploadLayerPart	ok
+
+# --- After pull request 19 (ccee278): the first attempt pushes, the second finds the tag and skips the push ---
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/1 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"ccee278fd54b1de7fae991618b8fe6611b348166","run_attempt":1,"run_started_at":"2026-12-06T15:39:28Z","updated_at":"2026-12-06T15:50:06Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/1/jobs --jq '.jobs[]|select(.name=="Deploy to AWS")|.steps[]|[.name, .conclusion]|@tsv'
+Set up job	success
+Check that the role is configured	success
+Download the image	success
+Load the image	success
+Log in to AWS	success
+Log in to ECR	success
+Push the image	success
+Deploy the service	success
+Check /healthz on the deployed service	success
+Post Log in to ECR	success
+Post Log in to AWS	success
+Complete job	success
+# exit code 0
+
+# gh run view 47668252671 --attempt 1 --job <the deploy job> --log: the output of the step "Push the image" after the echoed script, without the lines about single layers
+2026-12-06T15:41:13.9096927Z The push refers to repository [***.dkr.ecr.eu-north-1.amazonaws.com/confidential-playtest]
+2026-12-06T15:41:29.6747914Z ccee278fd54b1de7fae991618b8fe6611b348166: digest: sha256:35d806abb5c8b0f6f7bcb54744fbf1e45e20a0f36bae78318c76cb66f86d58dc size: 3233
+
+# aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=ecr.amazonaws.com --start-time 2026-12-06T15:41:03Z --end-time 2026-12-06T15:41:44Z --query 'Events[].CloudTrailEvent' --output json | jq -r '.[]|fromjson|select(.userIdentity.sessionContext.sessionIssuer.userName=="confidential-playtest-deploy")|[.eventName, (.errorCode // "ok")]|@tsv' | sort | uniq -c
+# The calls made by the role confidential-playtest-deploy. The columns are count, event and outcome.
+     22 BatchCheckLayerAvailability	ok
+      1 BatchGetImage	ok
+     13 CompleteLayerUpload	LayerAlreadyExistsException
+      2 CompleteLayerUpload	ok
+      1 GetAuthorizationToken	ok
+     15 InitiateLayerUpload	ok
+      1 PutImage	ok
+     15 UploadLayerPart	ok
+
+# gh run view 47668252671 --attempt 1 --job <the deploy job> --log: only what the service answered in the check of /healthz
+2026-12-06T15:50:01.9420415Z {"status":"ok","version":"ccee278fd54b1de7fae991618b8fe6611b348166"}
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/2 --jq '{run_attempt, event, head_sha, conclusion, run_started_at, updated_at}'
+{"conclusion":"success","event":"push","head_sha":"ccee278fd54b1de7fae991618b8fe6611b348166","run_attempt":2,"run_started_at":"2026-12-06T15:52:47Z","updated_at":"2026-12-06T16:02:07Z"}
+# exit code 0
+
+# gh api repos/sarapersson/confidential-playtest/actions/runs/47668252671/attempts/2/jobs --jq '.jobs[]|select(.name=="Deploy to AWS")|.steps[]|[.name, .conclusion]|@tsv'
+Set up job	success
+Check that the role is configured	success
+Download the image	success
+Load the image	success
+Log in to AWS	success
+Log in to ECR	success
+Push the image	success
+Deploy the service	success
+Check /healthz on the deployed service	success
+Post Log in to ECR	success
+Post Log in to AWS	success
+Complete job	success
+# exit code 0
+
+# gh run view 47668252671 --attempt 2 --job <the deploy job> --log: the output of the step "Push the image" after the echoed script, without the lines about single layers
+2026-12-06T15:54:11.8654791Z The tag ccee278fd54b1de7fae991618b8fe6611b348166 is already in the repository. Nothing is pushed.
+
+# aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=ecr.amazonaws.com --start-time 2026-12-06T15:54:00Z --end-time 2026-12-06T15:54:26Z --query 'Events[].CloudTrailEvent' --output json | jq -r '.[]|fromjson|select(.userIdentity.sessionContext.sessionIssuer.userName=="confidential-playtest-deploy")|[.eventName, (.errorCode // "ok")]|@tsv' | sort | uniq -c
+# The calls made by the role confidential-playtest-deploy. The columns are count, event and outcome.
+      1 BatchGetImage	ok
+      1 GetAuthorizationToken	ok
+
+# gh run view 47668252671 --attempt 2 --job <the deploy job> --log: only what the service answered in the check of /healthz
+2026-12-06T16:02:05.1665772Z {"status":"ok","version":"ccee278fd54b1de7fae991618b8fe6611b348166"}
+
