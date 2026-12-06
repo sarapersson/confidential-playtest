@@ -1,0 +1,211 @@
+# Run 46700420158, the push to main at 9969e5d. From: gh run view 46700420158 --log
+# The job column is removed. Each line starts with the name of the step.
+
+# Job "Test and scan the code"
+
+# Step "Check formatting", complete
+Check formatting	2026-12-01T17:12:42.1739752Z ##[group]Run unformatted=$(gofmt -l .)
+Check formatting	2026-12-01T17:12:42.1740092Z unformatted=$(gofmt -l .)
+Check formatting	2026-12-01T17:12:42.1740342Z if [ -n "$unformatted" ]; then
+Check formatting	2026-12-01T17:12:42.1740597Z   echo "Not formatted with gofmt:"
+Check formatting	2026-12-01T17:12:42.1740837Z   echo "$unformatted"
+Check formatting	2026-12-01T17:12:42.1741037Z   exit 1
+Check formatting	2026-12-01T17:12:42.1741197Z fi
+Check formatting	2026-12-01T17:12:42.1785024Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check formatting	2026-12-01T17:12:42.1785334Z env:
+Check formatting	2026-12-01T17:12:42.1785503Z   GOTOOLCHAIN: local
+Check formatting	2026-12-01T17:12:42.1785689Z ##[endgroup]
+
+# Step "Vet", complete
+Vet	2026-12-01T17:12:42.3261236Z ##[group]Run go vet ./...
+Vet	2026-12-01T17:12:42.3261514Z go vet ./...
+Vet	2026-12-01T17:12:42.3299487Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Vet	2026-12-01T17:12:42.3299773Z env:
+Vet	2026-12-01T17:12:42.3299937Z   GOTOOLCHAIN: local
+Vet	2026-12-01T17:12:42.3300131Z ##[endgroup]
+
+# Step "Check for outdated idioms", complete
+Check for outdated idioms	2026-12-01T17:12:59.9766782Z ##[group]Run go fix -diff ./...
+Check for outdated idioms	2026-12-01T17:12:59.9767060Z go fix -diff ./...
+Check for outdated idioms	2026-12-01T17:12:59.9805867Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check for outdated idioms	2026-12-01T17:12:59.9806149Z env:
+Check for outdated idioms	2026-12-01T17:12:59.9806314Z   GOTOOLCHAIN: local
+Check for outdated idioms	2026-12-01T17:12:59.9806491Z ##[endgroup]
+
+# Step "Scan for known vulnerabilities", complete
+Scan for known vulnerabilities	2026-12-01T17:13:03.1690806Z ##[group]Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -show verbose ./...
+Scan for known vulnerabilities	2026-12-01T17:13:03.1691278Z go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -show verbose ./...
+Scan for known vulnerabilities	2026-12-01T17:13:03.1729767Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Scan for known vulnerabilities	2026-12-01T17:13:03.1730049Z env:
+Scan for known vulnerabilities	2026-12-01T17:13:03.1730210Z   GOTOOLCHAIN: local
+Scan for known vulnerabilities	2026-12-01T17:13:03.1730391Z ##[endgroup]
+Scan for known vulnerabilities	2026-12-01T17:13:03.4618760Z go: downloading golang.org/x/vuln v1.10.0
+Scan for known vulnerabilities	2026-12-01T17:13:03.6904496Z go: downloading golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb
+Scan for known vulnerabilities	2026-12-01T17:13:03.6952191Z go: downloading golang.org/x/mod v0.43.0
+Scan for known vulnerabilities	2026-12-01T17:13:03.6952938Z go: downloading golang.org/x/tools v0.53.0
+Scan for known vulnerabilities	2026-12-01T17:13:03.8297736Z go: downloading golang.org/x/sync v0.25.0
+Scan for known vulnerabilities	2026-12-01T17:13:10.8430783Z Fetching vulnerabilities from the database...
+Scan for known vulnerabilities	2026-12-01T17:13:10.8431174Z 
+Scan for known vulnerabilities	2026-12-01T17:13:11.2642812Z Checking the code against the vulnerabilities...
+Scan for known vulnerabilities	2026-12-01T17:13:11.2643196Z 
+Scan for known vulnerabilities	2026-12-01T17:13:11.2643621Z The package pattern matched the following 2 root packages:
+Scan for known vulnerabilities	2026-12-01T17:13:11.2644148Z   github.com/sarapersson/confidential-playtest/internal/server
+Scan for known vulnerabilities	2026-12-01T17:13:11.2644655Z   github.com/sarapersson/confidential-playtest/cmd/server
+Scan for known vulnerabilities	2026-12-01T17:13:11.2645203Z Govulncheck scanned the following 1 modules and the go1.27.4 standard library:
+Scan for known vulnerabilities	2026-12-01T17:13:11.2645770Z   github.com/sarapersson/confidential-playtest
+Scan for known vulnerabilities	2026-12-01T17:13:11.2646019Z 
+Scan for known vulnerabilities	2026-12-01T17:13:11.2646143Z No vulnerabilities found.
+
+# Step "Lint", from the start of the linter to the end of the step
+Lint	2026-12-01T17:13:12.2564113Z ##[group]run golangci-lint
+Lint	2026-12-01T17:13:12.2568546Z Running [/home/runner/golangci-lint-2.15.0-linux-amd64/golangci-lint config path] in [/home/runner/work/confidential-playtest/confidential-playtest] ...
+Lint	2026-12-01T17:13:12.3295614Z Running [/home/runner/golangci-lint-2.15.0-linux-amd64/golangci-lint config verify] in [/home/runner/work/confidential-playtest/confidential-playtest] ...
+Lint	2026-12-01T17:13:12.4094131Z Running [/home/runner/golangci-lint-2.15.0-linux-amd64/golangci-lint run] in [/home/runner/work/confidential-playtest/confidential-playtest] ...
+Lint	2026-12-01T17:13:15.5605865Z 0 issues.
+Lint	2026-12-01T17:13:15.5606339Z 
+Lint	2026-12-01T17:13:15.5606963Z golangci-lint found no issues
+Lint	2026-12-01T17:13:15.5607376Z Ran golangci-lint in 3151ms
+Lint	2026-12-01T17:13:15.5608021Z ##[endgroup]
+
+# Step "Test", complete
+Test	2026-12-01T17:13:15.5770226Z ##[group]Run go test -race ./...
+Test	2026-12-01T17:13:15.5770610Z go test -race ./...
+Test	2026-12-01T17:13:15.5820385Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Test	2026-12-01T17:13:15.5820823Z env:
+Test	2026-12-01T17:13:15.5821060Z   GOTOOLCHAIN: local
+Test	2026-12-01T17:13:15.5821336Z ##[endgroup]
+Test	2026-12-01T17:13:35.4949942Z ok  	github.com/sarapersson/confidential-playtest/cmd/server	1.151s
+Test	2026-12-01T17:13:35.4950669Z ok  	github.com/sarapersson/confidential-playtest/internal/server	1.014s
+
+# Job "Build and scan the image"
+
+# Step "Start the image and check /healthz", complete
+Start the image and check /healthz	2026-12-01T17:13:04.8490601Z ##[group]Run docker run --detach --name service --publish 127.0.0.1:8080:8080 \
+Start the image and check /healthz	2026-12-01T17:13:04.8491086Z docker run --detach --name service --publish 127.0.0.1:8080:8080 \
+Start the image and check /healthz	2026-12-01T17:13:04.8491502Z   --read-only --cap-drop=ALL --security-opt=no-new-privileges "$IMAGE"
+Start the image and check /healthz	2026-12-01T17:13:04.8491904Z trap 'docker logs service' EXIT
+Start the image and check /healthz	2026-12-01T17:13:04.8492170Z 
+Start the image and check /healthz	2026-12-01T17:13:04.8492432Z response=$(curl --fail --silent --show-error \
+Start the image and check /healthz	2026-12-01T17:13:04.8492761Z   --retry 10 --retry-delay 1 --retry-all-errors \
+Start the image and check /healthz	2026-12-01T17:13:04.8493076Z   http://127.0.0.1:8080/healthz)
+Start the image and check /healthz	2026-12-01T17:13:04.8493358Z echo "$response"
+Start the image and check /healthz	2026-12-01T17:13:04.8493589Z {
+Start the image and check /healthz	2026-12-01T17:13:04.8493811Z   echo "### Image"
+Start the image and check /healthz	2026-12-01T17:13:04.8494076Z   echo "- Built from commit \`$GITHUB_SHA\`"
+Start the image and check /healthz	2026-12-01T17:13:04.8494406Z   echo "- \`/healthz\` answered \`$response\`"
+Start the image and check /healthz	2026-12-01T17:13:04.8494725Z } >> "$GITHUB_STEP_SUMMARY"
+Start the image and check /healthz	2026-12-01T17:13:04.8495165Z echo "$response" | jq --exit-status --arg version "$GITHUB_SHA" '.version == $version'
+Start the image and check /healthz	2026-12-01T17:13:04.8520390Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Start the image and check /healthz	2026-12-01T17:13:04.8520754Z env:
+Start the image and check /healthz	2026-12-01T17:13:04.8521051Z   IMAGE: confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+Start the image and check /healthz	2026-12-01T17:13:04.8521393Z ##[endgroup]
+Start the image and check /healthz	2026-12-01T17:13:04.8750549Z 4427d2ebdf5df4560160371b189acdde892b32241c1d44d708664ec047d78584
+Start the image and check /healthz	2026-12-01T17:13:05.4367991Z {"status":"ok","version":"9969e5dca1e5900181f580a7c5383fee03a78e87"}
+Start the image and check /healthz	2026-12-01T17:13:05.4388222Z true
+Start the image and check /healthz	2026-12-01T17:13:05.4497606Z {"time":"2026-12-01T17:13:05.429003113Z","level":"INFO","msg":"listening","addr":"[::]:8080","version":"9969e5dca1e5900181f580a7c5383fee03a78e87"}
+Start the image and check /healthz	2026-12-01T17:13:05.4498689Z {"time":"2026-12-01T17:13:05.435943816Z","level":"INFO","msg":"request","method":"GET","path":"/healthz","status":200}
+
+# Step "List every finding in the image": the inputs of the action, then from the Trivy command to the end of the report
+List every finding in the image	2026-12-01T17:13:05.4702340Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+List every finding in the image	2026-12-01T17:13:05.4702734Z with:
+List every finding in the image	2026-12-01T17:13:05.4703086Z   image-ref: confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+List every finding in the image	2026-12-01T17:13:05.4703439Z   version: v0.76.2
+List every finding in the image	2026-12-01T17:13:05.4703663Z   scan-type: image
+List every finding in the image	2026-12-01T17:13:05.4703914Z   scan-ref: .
+List every finding in the image	2026-12-01T17:13:05.4704157Z   ignore-unfixed: false
+List every finding in the image	2026-12-01T17:13:05.4704392Z   vuln-type: os,library
+List every finding in the image	2026-12-01T17:13:05.4704649Z   severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+List every finding in the image	2026-12-01T17:13:05.4704916Z   format: table
+List every finding in the image	2026-12-01T17:13:05.4705238Z   cache-dir: /home/runner/work/confidential-playtest/confidential-playtest/.cache/trivy
+List every finding in the image	2026-12-01T17:13:05.4705852Z   list-all-pkgs: false
+List every finding in the image	2026-12-01T17:13:05.4706084Z   cache: true
+List every finding in the image	2026-12-01T17:13:05.4706310Z   skip-setup-trivy: false
+List every finding in the image	2026-12-01T17:13:05.4708253Z   token-setup-trivy: ***
+List every finding in the image	2026-12-01T17:13:05.4708471Z env:
+List every finding in the image	2026-12-01T17:13:05.4708788Z   IMAGE: confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+List every finding in the image	2026-12-01T17:13:05.4709194Z ##[endgroup]
+# ...
+List every finding in the image	2026-12-01T17:13:12.0839665Z Running Trivy with options: trivy image confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+List every finding in the image	2026-12-01T17:13:12.1309681Z 2026-12-01T17:13:12Z	INFO	[vulndb] Need to update DB
+List every finding in the image	2026-12-01T17:13:12.1310084Z 2026-12-01T17:13:12Z	INFO	[vulndb] Downloading vulnerability DB...
+List every finding in the image	2026-12-01T17:13:12.1310471Z 2026-12-01T17:13:12Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+List every finding in the image	2026-12-01T17:13:17.0754971Z 20.56 MiB / 140.17 MiB [-------->___________________________________________________] 14.67% ? p/s  [progress bar shortened]
+List every finding in the image	2026-12-01T17:13:17.0766155Z 2026-12-01T17:13:17Z	INFO	[vuln] Vulnerability scanning is enabled
+List every finding in the image	2026-12-01T17:13:17.0767201Z 2026-12-01T17:13:17Z	INFO	[secret] Secret scanning is enabled
+List every finding in the image	2026-12-01T17:13:17.0767915Z 2026-12-01T17:13:17Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+List every finding in the image	2026-12-01T17:13:17.0768797Z 2026-12-01T17:13:17Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+List every finding in the image	2026-12-01T17:13:17.8336936Z 2026-12-01T17:13:17Z	INFO	Detected OS	family="debian" version="13.8"
+List every finding in the image	2026-12-01T17:13:17.8337495Z 2026-12-01T17:13:17Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=6
+List every finding in the image	2026-12-01T17:13:17.8338039Z 2026-12-01T17:13:17Z	INFO	Number of language-specific files	num=1
+List every finding in the image	2026-12-01T17:13:17.8338352Z 2026-12-01T17:13:17Z	INFO	[gobinary] Detecting vulnerabilities...
+List every finding in the image	2026-12-01T17:13:17.8377916Z 
+List every finding in the image	2026-12-01T17:13:17.8378144Z Report Summary
+List every finding in the image	2026-12-01T17:13:17.8378302Z 
+List every finding in the image	2026-12-01T17:13:17.8378921Z ┌──────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+List every finding in the image	2026-12-01T17:13:17.8379504Z │                                    Target                                    │   Type   │ Vulnerabilities │ Secrets │
+List every finding in the image	2026-12-01T17:13:17.8380096Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+List every finding in the image	2026-12-01T17:13:17.8381189Z │ confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87 (debian 13.8) │  debian  │        0        │    -    │
+List every finding in the image	2026-12-01T17:13:17.8381804Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+List every finding in the image	2026-12-01T17:13:17.8382222Z │ server                                                                       │ gobinary │        0        │    -    │
+List every finding in the image	2026-12-01T17:13:17.8382669Z └──────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+List every finding in the image	2026-12-01T17:13:17.8382962Z Legend:
+List every finding in the image	2026-12-01T17:13:17.8383111Z - '-': Not scanned
+List every finding in the image	2026-12-01T17:13:17.8383298Z - '0': Clean (no security findings detected)
+List every finding in the image	2026-12-01T17:13:17.8383450Z 
+List every finding in the image	2026-12-01T17:13:17.8383466Z 
+List every finding in the image	2026-12-01T17:13:17.8383573Z 📣 Notices:
+List every finding in the image	2026-12-01T17:13:17.8383807Z   - Version 0.77.0 of Trivy is now available, current version is 0.76.2
+List every finding in the image	2026-12-01T17:13:17.8383993Z 
+List every finding in the image	2026-12-01T17:13:17.8384153Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+List every finding in the image	2026-12-01T17:13:17.8384371Z 
+List every finding in the image	2026-12-01T17:13:17.8425252Z ##[end-action id=__aquasecurity_trivy-action.__run_4;outcome=success;conclusion=success;duration_ms=5766]
+
+# Step "Fail on a HIGH or CRITICAL finding": the inputs of the action, then from the Trivy command to the end of the report
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8719639Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8719976Z with:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8720232Z   image-ref: confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8720622Z   severity: HIGH,CRITICAL
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8720809Z   ignore-unfixed: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8720979Z   exit-code: 1
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8721150Z   skip-setup-trivy: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8721330Z   scan-type: image
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8721491Z   scan-ref: .
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8721647Z   vuln-type: os,library
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8721822Z   format: table
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8722104Z   cache-dir: /home/runner/work/confidential-playtest/confidential-playtest/.cache/trivy
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8722421Z   list-all-pkgs: false
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8722588Z   version: v0.70.0
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8722751Z   cache: true
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8724548Z   token-setup-trivy: ***
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8724722Z env:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8724952Z   IMAGE: confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:17.8725269Z ##[endgroup]
+# ...
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3327554Z Running Trivy with options: trivy image confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3870511Z 2026-12-01T17:13:18Z	INFO	[vuln] Vulnerability scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3871209Z 2026-12-01T17:13:18Z	INFO	[secret] Secret scanning is enabled
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3871982Z 2026-12-01T17:13:18Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3873353Z 2026-12-01T17:13:18Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3948925Z 2026-12-01T17:13:18Z	INFO	Detected OS	family="debian" version="13.8"
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3949763Z 2026-12-01T17:13:18Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=6
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3950539Z 2026-12-01T17:13:18Z	INFO	Number of language-specific files	num=1
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3951281Z 2026-12-01T17:13:18Z	INFO	[gobinary] Detecting vulnerabilities...
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3999550Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.3999864Z Report Summary
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4000029Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4000611Z ┌──────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────┬─────────┐
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4001200Z │                                    Target                                    │   Type   │ Vulnerabilities │ Secrets │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4001728Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4002339Z │ confidential-playtest:9969e5dca1e5900181f580a7c5383fee03a78e87 (debian 13.8) │  debian  │        0        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4002931Z ├──────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────┼─────────┤
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4003350Z │ server                                                                       │ gobinary │        0        │    -    │
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4003810Z └──────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────┴─────────┘
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4004104Z Legend:
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4004265Z - '-': Not scanned
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4004454Z - '0': Clean (no security findings detected)
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4004608Z 
+Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:18.4032314Z ##[end-action id=__aquasecurity_trivy-action_2.__run_4;outcome=success;conclusion=success;duration_ms=83]
+
+# The steps that clean up after the two Trivy steps: the lines about saving the cache
+Post Fail on a HIGH or CRITICAL finding	2026-12-01T17:13:24.0216304Z Cache saved with key: cache-trivy-2026-12-01
+Post List every finding in the image	2026-12-01T17:13:25.7341509Z Failed to save: Unable to reserve cache with key cache-trivy-2026-12-01, another job may be creating this cache.

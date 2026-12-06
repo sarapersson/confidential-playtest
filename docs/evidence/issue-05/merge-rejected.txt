@@ -1,0 +1,6 @@
+# Copied from the terminal on 2026-12-01, between the failed run and the closing of pull request 14.
+# It cannot be collected again, since the pull request is closed.
+$ gh pr merge 14 -R sarapersson/confidential-playtest --squash
+X Pull request sarapersson/confidential-playtest#14 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
