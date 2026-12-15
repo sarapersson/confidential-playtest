@@ -19,7 +19,7 @@ tests and scans every change, and the Terraform code and the job that deploy the
 
 ## Run and verify locally
 
-You need Go 1.27.4 or later and Docker.
+You need Go 1.27.5 or later and Docker.
 
 Run the tests:
 
